@@ -474,6 +474,30 @@
   }
   .chat-link:active { transform: scale(0.98); }
 
+  .share-actions {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+
+  .copy-btn {
+    width: 100%;
+  }
+
+  .copy-toast {
+    display: none;
+    text-align: center;
+    font-size: 12.5px;
+    font-weight: 700;
+    color: var(--mint);
+    background: var(--mint-soft);
+    border-radius: 12px;
+    padding: 9px 12px;
+    line-height: 1.4;
+  }
+
+  .copy-toast.show { display: block; }
+
   .section-title {
     font-family: "Jua", "Pretendard", sans-serif;
     font-size: 20px;
@@ -694,6 +718,7 @@
   [dir="rtl"] .report-card { text-align: right; }
   [dir="rtl"] .rank-stat { text-align: left; }
   [dir="rtl"] .trait-pct { text-align: left; }
+  [dir="rtl"] .letter-tag { left: auto; right: 10px; }
 
   .report-meta {
     margin-top: 10px;
@@ -742,7 +767,7 @@
         <button class="chip-btn" data-g="u" type="button">선택 안 함</button>
         <label class="check-chip" for="chk-same">
           <input type="checkbox" id="chk-same">
-          <span id="lbl-same">동성애</span>
+          <span id="lbl-same">동성</span>
         </label>
       </div>
       <div class="profile-row" id="age-row">
@@ -833,7 +858,7 @@
         <button class="chip-btn active" data-f="all" type="button">전체</button>
         <button class="chip-btn" data-f="m" type="button">남성</button>
         <button class="chip-btn" data-f="f" type="button">여성</button>
-        <button class="chip-btn" data-f="same" type="button">동성애</button>
+        <button class="chip-btn" data-f="same" type="button">동성</button>
         <button class="chip-btn alt" data-f="10s" type="button">10대</button>
         <button class="chip-btn alt" data-f="20s" type="button">20대</button>
         <button class="chip-btn alt" data-f="30s" type="button">30대</button>
@@ -855,7 +880,11 @@
       <div class="gallery" id="gallery"></div>
     </div>
 
-    <a class="chat-link" id="lbl-chat-link" href="prompt:16강 스타일 월드컵 누적 결과를 보고 코멘트해 줘">결과를 채팅으로 보내기</a>
+    <div class="share-actions">
+      <a class="chat-link" id="lbl-chat-link" href="prompt:16강 스타일 월드컵 누적 결과를 보고 코멘트해 줘">결과를 채팅으로 보내기</a>
+      <button class="btn copy-btn" id="btn-copy-summary" type="button">결과 복사</button>
+      <div class="copy-toast" id="copy-toast" role="status" aria-live="polite"></div>
+    </div>
   </section>
 </div>
 
@@ -969,6 +998,8 @@
   const ageRow = document.getElementById("age-row");
   const filterStrip = document.getElementById("filter-strip");
   const segSummary = document.getElementById("seg-summary");
+  const btnCopySummary = document.getElementById("btn-copy-summary");
+  const copyToast = document.getElementById("copy-toast");
 
   const GENDERS = ["m", "f", "u"];
   const AGES = ["10s", "20s", "30s", "40p", "u"];
@@ -976,7 +1007,7 @@
     all: "전체",
     m: "남성",
     f: "여성",
-    same: "동성애",
+    same: "동성",
     "10s": "10대",
     "20s": "20대",
     "30s": "30대",
@@ -1060,6 +1091,8 @@
   let matchLog = []; // { left, right, winner, ms }
   let startTime = 0;
   let tickId = null;
+  let isTransitioning = false;
+  let transitionTimer = null;
 
   function stopTimer() {
     if (tickId !== null) {
@@ -1079,6 +1112,11 @@
   }
 
   function initTournament() {
+    if (transitionTimer !== null) {
+      clearTimeout(transitionTimer);
+      transitionTimer = null;
+    }
+    isTransitioning = false;
     const order = shuffle(ROSTER.map((x) => x.id));
     phase = "r16";
     pairs = [];
@@ -1140,8 +1178,10 @@
   function renderMatch() {
     if (phase === "done") {
       stopTimer();
+      isTransitioning = false;
       return;
     }
+    isTransitioning = false;
     renderMatchTexts();
     btnLeft.classList.remove("picked");
     btnRight.classList.remove("picked");
@@ -1149,7 +1189,8 @@
   }
 
   function handlePick(side) {
-    if (phase === "done") return;
+    if (phase === "done" || isTransitioning) return;
+    isTransitioning = true;
     const ms = Math.max(100, Math.round(performance.now() - startTime));
     stopTimer();
 
@@ -1165,7 +1206,8 @@
 
     (side === "L" ? btnLeft : btnRight).classList.add("picked");
 
-    setTimeout(() => {
+    transitionTimer = setTimeout(() => {
+      transitionTimer = null;
       if (phase === "r16") {
         r16Winners.push(winner);
         if (pIdx < pairs.length - 1) {
@@ -1211,6 +1253,7 @@
         }
       } else if (phase === "final") {
         phase = "done";
+        isTransitioning = false;
         addNum(`champ_${winner}`, 1);
         addNum("total_tournaments", 1);
         if (curGender !== "u") {
@@ -1233,6 +1276,7 @@
 
   function showChampion(winnerId) {
     const t = ui();
+    isTransitioning = false;
     const W = byId[winnerId];
     lastChampionId = winnerId;
     arenaCard.style.display = "none";
@@ -1383,7 +1427,18 @@
         s -= 1;
       }
       ctx.font = weight + " " + s + "px " + family;
-      return lines.slice(0, maxLines);
+      let out = lines;
+      if (lines.length > maxLines) {
+        out = lines.slice(0, maxLines);
+        const ell = "…";
+        let last = Array.from(out[maxLines - 1].replace(/\s+$/, ""));
+        while (last.length > 0 && ctx.measureText(last.join("") + ell).width > maxW) {
+          last.pop();
+          while (last.length > 0 && /[\s·,;:.\-]/.test(last[last.length - 1])) last.pop();
+        }
+        out[maxLines - 1] = last.join("") + ell;
+      }
+      return out;
     }
 
     // Header
@@ -1531,6 +1586,75 @@
     });
   }
 
+  function buildSummaryText() {
+    const t = ui();
+    const rows = ROSTER.map((x) => ({
+      ...x,
+      wins: getNum(`wins_${x.id}`),
+      champs: getNum(`champ_${x.id}`)
+    })).sort((a, b) => (b.champs - a.champs) || (b.wins - a.wins) || a.id.localeCompare(b.id));
+    const total = getNum("total_tournaments");
+    const top = rows.filter((r) => r.wins > 0 || r.champs > 0).slice(0, 3);
+    const lines = [t.title, fillFmt(t.copySummaryTotalFmt, { n: total })];
+    if (top.length) {
+      top.forEach((r, idx) => {
+        lines.push(fillFmt(t.copyRankFmt, { i: idx + 1, n: r.name, d: descOf(r), w: r.wins, c: r.champs }));
+      });
+    } else {
+      lines.push(t.copyNoRecords);
+    }
+    lines.push("https://hifund-commits.github.io/style-worldcup/");
+    return lines.join("\n");
+  }
+
+  let copyToastTimer = null;
+  function showCopyToast(msg) {
+    if (!copyToast) return;
+    copyToast.textContent = msg;
+    copyToast.classList.add("show");
+    if (copyToastTimer !== null) clearTimeout(copyToastTimer);
+    copyToastTimer = setTimeout(() => {
+      copyToast.classList.remove("show");
+      if (btnCopySummary) btnCopySummary.textContent = ui().copySummary;
+    }, 2200);
+  }
+
+  function copyTextFallback(text) {
+    const ta = document.createElement("textarea");
+    ta.value = text;
+    ta.setAttribute("readonly", "");
+    ta.style.position = "fixed";
+    ta.style.top = "-1000px";
+    ta.style.opacity = "0";
+    document.body.appendChild(ta);
+    ta.select();
+    let ok = false;
+    try { ok = document.execCommand("copy"); } catch (_) { ok = false; }
+    document.body.removeChild(ta);
+    return ok;
+  }
+
+  function copySummary() {
+    const text = buildSummaryText();
+    const done = () => {
+      if (btnCopySummary) btnCopySummary.textContent = ui().copyDone;
+      showCopyToast(ui().copyDone);
+    };
+    const fail = () => {
+      if (btnCopySummary) btnCopySummary.textContent = ui().copySummary;
+      showCopyToast(ui().copyFail);
+    };
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(text).then(done).catch(() => {
+        if (copyTextFallback(text)) done(); else fail();
+      });
+    } else if (copyTextFallback(text)) {
+      done();
+    } else {
+      fail();
+    }
+  }
+
   function showTab(name) {
     const isPlay = name === "play";
     tabPlay.setAttribute("aria-selected", String(isPlay));
@@ -1552,6 +1676,7 @@
   btnToStats.addEventListener("click", () => showTab("stats"));
   btnRestart.addEventListener("click", () => initTournament());
   btnSaveReport.addEventListener("click", () => downloadReportImage());
+  if (btnCopySummary) btnCopySummary.addEventListener("click", copySummary);
 
   btnResetAsk.addEventListener("click", () => {
     confirmRow.classList.add("show");
@@ -1586,7 +1711,7 @@
       title: "16강 스타일 월드컵",
       subtitle: "망설임 시간까지 재는 무의식 취향 판독기 · 16강→8강→4강→결승 풀 토너먼트 + 한 장 취향 리포트!",
       tabPlay: "월드컵 플레이", tabStats: "누적 랭킹 · 갤러리",
-      gender: "성별", age: "연령대", m: "남성", f: "여성", u: "선택 안 함", same: "동성애",
+      gender: "성별", age: "연령대", m: "남성", f: "여성", u: "선택 안 함", same: "동성",
       all: "전체", "10s": "10대", "20s": "20대", "30s": "30대", "40p": "40대+", segAll: "전체",
       q: "더 끌리는 분위기는?", hint: "사진을 톡 누르면 바로 선택되고, 반응 속도(초)가 기록돼요",
       champEyebrow: "이번 월드컵 최종 우승", fast: "무의식 초고속 픽", slow: "가장 치열했던 대결",
@@ -1607,6 +1732,9 @@
       canvasFast: "초고속 픽", canvasSlow: "가장 치열", canvasFooterFmt: "평균 반응: {s}초  ·  그룹: {g}",
       ariaLang: "언어", ariaTabs: "화면 전환", ariaProfile: "참여자 정보", ariaFilter: "랭킹 필터",
       promptText: "16강 스타일 월드컵 누적 결과를 보고 코멘트해 줘",
+      copySummary: "결과 복사", copyDone: "복사됨!", copyFail: "복사하지 못했어요",
+      copySummaryTotalFmt: "총 {n}판 참여", copyRankFmt: "{i}위 · {n} ({d}) — {w}승, 우승 {c}회",
+      copyNoRecords: "아직 누적 기록이 없어요. 먼저 월드컵을 즐겨 보세요!",
       traits: { "따뜻함": "따뜻함", "시크·지적": "시크·지적", "밝은 에너지": "밝은 에너지", "캐주얼": "캐주얼", "클래식": "클래식" },
       traitMeta: {
         "따뜻함": { title: "포근한 온기 수집가", desc: "부드럽고 편안한 인상에 무의식이 먼저 반응했어요." },
@@ -1648,6 +1776,9 @@
       canvasFast: "Fastest pick", canvasSlow: "Closest duel", canvasFooterFmt: "Avg. reaction: {s}s  ·  Group: {g}",
       ariaLang: "Language", ariaTabs: "Switch view", ariaProfile: "Participant info", ariaFilter: "Ranking filter",
       promptText: "Look at my Style World Cup results and leave a comment",
+      copySummary: "Copy results", copyDone: "Copied!", copyFail: "Couldn't copy",
+      copySummaryTotalFmt: "{n} tournaments played", copyRankFmt: "#{i} · {n} ({d}) — {w} wins, {c} titles",
+      copyNoRecords: "No records yet — play a tournament first!",
       traits: { "따뜻함": "Warm", "시크·지적": "Chic·Smart", "밝은 에너지": "Bright", "캐주얼": "Casual", "클래식": "Classic" },
       traitMeta: {
         "따뜻함": { title: "Cozy Warmth Collector", desc: "Your instinct answered first to a soft, comforting impression." },
@@ -1702,6 +1833,9 @@
       canvasFast: "Elección más rápida", canvasSlow: "Duelo más reñido", canvasFooterFmt: "Reacción media: {s}s  ·  Grupo: {g}",
       ariaLang: "Idioma", ariaTabs: "Cambiar vista", ariaProfile: "Datos del participante", ariaFilter: "Filtro de ranking",
       promptText: "Mira mis resultados del Mundial de Estilo y coméntalos",
+      copySummary: "Copiar resultado", copyDone: "¡Copiado!", copyFail: "No se pudo copiar",
+      copySummaryTotalFmt: "{n} partidas jugadas", copyRankFmt: "#{i} · {n} ({d}) — {w} vict., {c} títulos",
+      copyNoRecords: "Aún no hay registros: ¡juega una partida primero!",
       traits: { "따뜻함": "Cálido", "시크·지적": "Chic", "밝은 에너지": "Radiante", "캐주얼": "Casual", "클래식": "Clásico" },
       traitMeta: {
         "따뜻함": { title: "Coleccionista de calidez", desc: "Tu instinto respondió primero a una impresión suave y acogedora." },
@@ -1714,7 +1848,7 @@
         "¿A quién te atrae más a primera vista?",
         "¿Con quién irías a una cafetería el fin de semana?",
         "¿Quién tiene vibra de acompañante para un paseo al atardecer?",
-        "¿A cuya foto va primero tu dedo?",
+        "¿A qué foto va primero tu dedo?",
         "¿Con quién sería más fácil conversar?",
         "¿A quién recomendarías como foto de perfil?",
         "¿Quién capta mejor el aire de la estación?",
@@ -1736,7 +1870,7 @@
       subtitle: "记录犹豫秒数测出真实直觉审美 · 16强→8强→4强→决赛 + 一页报告！",
       tabPlay: "开始对战", tabStats: "累计排名 · 图鉴",
       gender: "性别", age: "年龄", m: "男性", f: "女性", u: "不选", same: "同性",
-      all: "全部", "10s": "10代", "20s": "20代", "30s": "30代", "40p": "40+", segAll: "全部",
+      all: "全部", "10s": "10-19岁", "20s": "20多岁", "30s": "30多岁", "40p": "40岁+", segAll: "全部",
       q: "更喜欢哪种氛围？", hint: "轻点图片即可选择，并自动记录反应时间（秒）",
       champEyebrow: "本届最终冠军", fast: "最速直觉选择", slow: "最纠结对决",
       reportEyebrow: "一页审美倾向报告", saveReport: "保存报告", toStats: "查看排名", restart: "再来一局",
@@ -1756,6 +1890,9 @@
       canvasFast: "最速选择", canvasSlow: "最纠结对决", canvasFooterFmt: "平均反应：{s}秒  ·  分组：{g}",
       ariaLang: "语言", ariaTabs: "切换画面", ariaProfile: "参与者信息", ariaFilter: "排名筛选",
       promptText: "看看我16强风格世界杯的累计结果并点评一下吧",
+      copySummary: "复制结果", copyDone: "已复制！", copyFail: "复制失败",
+      copySummaryTotalFmt: "累计参与 {n} 局", copyRankFmt: "第{i}名 · {n}（{d}）— {w}胜，冠军 {c}次",
+      copyNoRecords: "还没有累计记录，先来玩一局吧！",
       traits: { "따뜻함": "温暖", "시크·지적": "知性", "밝은 에너지": "明媚", "캐주얼": "休闲", "클래식": "经典" },
       traitMeta: {
         "따뜻함": { title: "暖心氛围收藏家", desc: "你的直觉最先回应了温柔而令人安心的印象。" },
@@ -1810,6 +1947,9 @@
       canvasFast: "最速ピック", canvasSlow: "一番迷った対決", canvasFooterFmt: "平均反応：{s}秒  ·  グループ：{g}",
       ariaLang: "言語", ariaTabs: "画面切替", ariaProfile: "参加者情報", ariaFilter: "ランキング絞り込み",
       promptText: "16強スタイル・ワールドカップの累計結果を見てコメントして",
+      copySummary: "結果をコピー", copyDone: "コピーしました！", copyFail: "コピーできませんでした",
+      copySummaryTotalFmt: "累計 {n} 回プレイ", copyRankFmt: "{i}位 · {n}（{d}）— {w}勝・優勝 {c}回",
+      copyNoRecords: "まだ記録がありません。まずはワールドカップを楽しんでみてください！",
       traits: { "따뜻함": "温かみ", "시크·지적": "知的", "밝은 에너지": "明るい", "캐주얼": "カジュアル", "클래식": "クラシック" },
       traitMeta: {
         "따뜻함": { title: "ぬくもり収集家", desc: "やわらかく心安らぐ印象に、無意識がまず反応しました。" },
@@ -1833,7 +1973,7 @@
         "今日の最終一択は？"
       ],
       descs: {
-        "01": "ロングウェーブ · クリームのニットマフラー", "02": "ブラックボブ · クリームのテーラードジャケット", "03": "ローバニー · ローズゴールドの八角眼鏡", "04": "ハイポニーテール · ピンクのスポーティフーディ",
+        "01": "ロングウェーブ · クリームのニットマフラー", "02": "ブラックボブ · クリームのテーラードジャケット", "03": "ローバン · ローズゴールドの八角眼鏡", "04": "ハイポニーテール · ピンクのスポーティフーディ",
         "05": "ショートピクシー · ダークなラウンド眼鏡", "06": "ロングストレート · パールボタンのツイードジャケット", "07": "アイボリーのキャップ · ゆったりフーディ", "08": "シースルーバング · ミントのラウンジカーディガン",
         "09": "ショルダーレイヤード · ネイビーのボーダーニット", "10": "ブラウンのカールをハーフアップ · イエローの花柄ワンピース", "11": "ローズピンクのオンブレ · キャメルのオープンカーディガン", "12": "きれいなストレート · クリアな眼鏡",
         "13": "ピンクのシルクヒジャブ · 刺しゅうブラウス", "14": "ナチュラルカール · デニムジャケット", "15": "ブレイドアップ · キャメルのトレンチコート", "16": "ゴールデンブロンド · オリーブのニット"
@@ -1864,6 +2004,9 @@
       canvasFast: "أسرع اختيار", canvasSlow: "أصعب مواجهة", canvasFooterFmt: "متوسط رد الفعل: {s} ث  ·  الفئة: {g}",
       ariaLang: "اللغة", ariaTabs: "تبديل العرض", ariaProfile: "بيانات المشارك", ariaFilter: "تصفية الترتيب",
       promptText: "انظر إلى نتائج كأس العالم للستايل واكتب تعليقًا",
+      copySummary: "نسخ النتيجة", copyDone: "تم النسخ!", copyFail: "تعذّر النسخ",
+      copySummaryTotalFmt: "عدد الجولات: {n}", copyRankFmt: "{i}. {n} ({d}) — {w} فوز، البطولة {c} مرة",
+      copyNoRecords: "لا توجد سجلات بعد — العب جولة أولاً!",
       traits: { "따뜻함": "دافئ", "시크·지적": "أنيق·ذكي", "밝은 에너지": "مشرق", "캐주얼": "عفوي", "클래식": "كلاسيكي" },
       traitMeta: {
         "따뜻함": { title: "جامع الدفء الحنون", desc: "استجاب حدسك أولاً لانطباع ناعم ومريح." },
@@ -1887,7 +2030,7 @@
         "من اختيارك النهائي اليوم؟"
       ],
       descs: {
-        "01": "تموجات طويلة · وشاح صوف كريمي", "02": "قصّة بوب سوداء · سترة مفصّلة كريمية", "03": "كتلة منخفضة · نظارة ثمانية وردي ذهبي", "04": "ذيل فرس عالٍ · هودي رياضي وردي",
+        "01": "تموجات طويلة · وشاح صوف كريمي", "02": "قصّة بوب سوداء · سترة مفصّلة كريمية", "03": "كعكة منخفضة · نظارة ثمانية وردي ذهبي", "04": "ذيل فرس عالٍ · هودي رياضي وردي",
         "05": "قصة بيكسي قصيرة · نظارة دائرية داكنة", "06": "شعر طويل مستقيم · سترة تويد بأزرار لؤلؤية", "07": "قبعة بيج · هودي فضفاض", "08": "غرة شفافة · كارديغان مينت منزلي",
         "09": "طبقات كتف · كنزة مخططة كحلي", "10": "تجعيدات بنية نصف مرفوعة · فستان أصفر مزهر", "11": "أومبري وردي · كارديغان مفتوح كاميل", "12": "شعر مستقيم مرتب · نظارة شفافة",
         "13": "حجاب حرير وردي · بلوزة مطرزة", "14": "تجعيدات طبيعية · سترة جينز", "15": "تسريحة ضفائر · معطف ترنش كاميل", "16": "شقراء ذهبية · كنزة زيتونية"
@@ -1895,7 +2038,7 @@
     },
     fr: {
       title: "Coupe du Monde du Style (16)",
-      subtitle: "Mesure votre temps d'hésitation · 16es→Quarts→Demi→Finale + rapport en 1 page !",
+      subtitle: "Mesure votre temps d'hésitation · 8es→Quarts→Demi→Finale + rapport en 1 page !",
       tabPlay: "Jouer", tabStats: "Classement · Galerie",
       gender: "Genre", age: "Âge", m: "Homme", f: "Femme", u: "Non précisé", same: "Même sexe",
       all: "Tous", "10s": "10s", "20s": "20s", "30s": "30s", "40p": "40+", segAll: "Tous",
@@ -1917,7 +2060,10 @@
       canvasHeader: "Coupe du Monde du Style (16) · Rapport de Goût", canvasChampFmt: "Gagnante : {n}",
       canvasFast: "Choix le plus rapide", canvasSlow: "Duel le plus serré", canvasFooterFmt: "Réaction moyenne : {s} s  ·  Groupe : {g}",
       ariaLang: "Langue", ariaTabs: "Changer de vue", ariaProfile: "Infos du participant", ariaFilter: "Filtre du classement",
-      promptText: "Regarde mes résultats de la Coupe du Monde du Style et commente-les",
+      promptText: "Regardez mes résultats de la Coupe du Monde du Style et commentez-les",
+      copySummary: "Copier le résultat", copyDone: "Copié !", copyFail: "Impossible de copier",
+      copySummaryTotalFmt: "{n} parties jouées", copyRankFmt: "{i}. {n} ({d}) — {w} victoires, {c} titres",
+      copyNoRecords: "Aucun résultat pour l'instant — jouez d'abord une partie !",
       traits: { "따뜻함": "Chaleureux", "시크·지적": "Chic", "밝은 에너지": "Lumineux", "캐주얼": "Décontracté", "클래식": "Classique" },
       traitMeta: {
         "따뜻함": { title: "Collectionneur de douce chaleur", desc: "Votre instinct a d'abord répondu à une impression douce et rassurante." },
@@ -1927,18 +2073,18 @@
         "클래식": { title: "Amateur d'élégance intemporelle", desc: "Votre goût est une allure soignée qui ne se démode jamais." }
       },
       questions: [
-        "Qui t'attire le plus au premier regard ?",
+        "Qui vous attire le plus au premier regard ?",
         "Quelle ambiance pour un café du week-end ?",
         "Qui ferait un bon partenaire de balade au coucher du soleil ?",
-        "Sur qui ton doigt se pose-t-il en premier ?",
+        "Sur qui votre doigt se pose-t-il en premier ?",
         "Avec qui serait-il plus facile de discuter ?",
-        "Qui recommanderais-tu comme photo de profil ?",
+        "Qui recommanderiez-vous comme photo de profil ?",
         "Qui saisit le mieux l'air de la saison ?",
         "Quel style retient le regard un instant de plus ?",
         "Qui semble devoir rester longtemps en mémoire ?",
-        "Qui ressemble à ton humeur du jour ?",
+        "Qui ressemble à votre humeur du jour ?",
         "Juste avant la finale, dernier dilemme !",
-        "Ton choix final du jour ?"
+        "Votre choix final du jour ?"
       ],
       descs: {
         "01": "Longues ondulations · Écharpe en maille crème", "02": "Bob noir · Veste tailleur crème", "03": "Chignon bas · Lunettes octogonales or rose", "04": "Queue de cheval haute · Sweat à capuche sport rose",
@@ -1972,6 +2118,9 @@
       canvasFast: "Escolha mais rápida", canvasSlow: "Duelo mais acirrado", canvasFooterFmt: "Reação média: {s} s  ·  Grupo: {g}",
       ariaLang: "Idioma", ariaTabs: "Trocar visualização", ariaProfile: "Dados do participante", ariaFilter: "Filtro do ranking",
       promptText: "Veja meus resultados da Copa do Estilo e comente",
+      copySummary: "Copiar resultado", copyDone: "Copiado!", copyFail: "Não foi possível copiar",
+      copySummaryTotalFmt: "{n} partidas jogadas", copyRankFmt: "{i}. {n} ({d}) — {w} vitórias, {c} títulos",
+      copyNoRecords: "Ainda não há registros — jogue uma partida primeiro!",
       traits: { "따뜻함": "Acolhedor", "시크·지적": "Chic", "밝은 에너지": "Vibrante", "캐주얼": "Casual", "클래식": "Clássico" },
       traitMeta: {
         "따뜻함": { title: "Colecionador de calor aconchegante", desc: "Seu instinto respondeu primeiro a uma impressão suave e confortável." },
@@ -2026,6 +2175,9 @@
       canvasFast: "Chọn nhanh nhất", canvasSlow: "Cặp đấu khó nhất", canvasFooterFmt: "Phản xạ trung bình: {s} giây  ·  Nhóm: {g}",
       ariaLang: "Ngôn ngữ", ariaTabs: "Chuyển màn hình", ariaProfile: "Thông tin người chơi", ariaFilter: "Bộ lọc xếp hạng",
       promptText: "Xem kết quả World Cup Phong Cách của tôi và bình luận nhé",
+      copySummary: "Sao chép kết quả", copyDone: "Đã sao chép!", copyFail: "Không thể sao chép",
+      copySummaryTotalFmt: "{n} lượt chơi", copyRankFmt: "{i}. {n} ({d}) — {w} thắng, {c} quán quân",
+      copyNoRecords: "Chưa có dữ liệu — hãy chơi một lượt trước nhé!",
       traits: { "따뜻함": "Ấm áp", "시크·지적": "Thanh lịch", "밝은 에너지": "Tươi sáng", "캐주얼": "Tự nhiên", "클래식": "Cổ điển" },
       traitMeta: {
         "따뜻함": { title: "Người sưu tầm hơi ấm dịu dàng", desc: "Trực giác của bạn phản ứng trước tiên với ấn tượng mềm mại, dễ chịu." },
@@ -2099,6 +2251,9 @@
     setText("lbl-rank-title", t.rankTitle);
     setText("lbl-gallery-title", t.galleryTitle);
     setText("lbl-chat-link", t.chatLink);
+    setText("btn-copy-summary", t.copySummary);
+    if (copyToastTimer !== null) { clearTimeout(copyToastTimer); copyToastTimer = null; }
+    if (copyToast) copyToast.classList.remove("show");
 
     if (langSelect) langSelect.setAttribute("aria-label", t.ariaLang || "Language");
     const tabsNav = document.getElementById("tabs-nav");
@@ -2128,6 +2283,10 @@
   if (langSelect) {
     langSelect.addEventListener("change", () => applyLang(langSelect.value));
   }
+
+  window.__swcpDebug = {
+    state: () => ({ phase, pIdx, matchLogLen: matchLog.length, isTransitioning })
+  };
 
   curLang = detectLang();
   applyLang(curLang);
