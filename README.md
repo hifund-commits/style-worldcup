@@ -109,7 +109,7 @@ Bugs, feature requests, removal requests and any other questions are welcome any
 
 - 라이브: <https://hifund-commits.github.io/style-worldcup/>
 - 언어: KO · EN · ES · ZH · JA · AR(RTL) · FR · PT · VI
-- 기능: 성별·연령·동성애 필터, 16강→8강→4강→결승 무작위 대진, 반응 속도 타이머,
+- 기능: 성별·연령·동성 선호 필터, 16강→8강→4강→결승 무작위 대진, 반응 속도 타이머,
   누적 승수·우승 랭킹, 16장 갤러리, 한 장 취향 리포트(PNG 저장)
 - 이미지: 모두 텍스트 프롬프트만으로 새로 생성한 가상 캐릭터 초상화(864×1152), 실존 인물·기존
   사진·로그·워터마크 없음

@@ -1,10 +1,10 @@
 <!DOCTYPE html>
-<html lang="ko" data-wide>
+<html lang="en" data-wide>
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>16강 스타일 월드컵 · Style World Cup</title>
-<meta name="description" content="16강 스타일 월드컵 — 완전 창작 AI 가상 캐릭터 16명과 즐기는 무의식 취향 판독기 · 9개 언어 지원 · 16강→8강→4강→결승 토너먼트 + 한 장 취향 리포트">
+<title>Style World Cup (16)</title>
+<meta name="description" content="Measure hesitation time for your instinctual taste · R16→QF→SF→Final + 1-page report!">
 <style>
   :root {
     --bg1: #fff0f4;
@@ -181,8 +181,17 @@
     text-align: center;
     font-size: 13px;
     color: var(--muted);
-    margin: 0 0 14px;
+    margin: 0 0 4px;
     line-height: 1.4;
+  }
+
+  .round-warm {
+    text-align: center;
+    font-size: 12.5px;
+    color: var(--muted);
+    margin: 0 0 14px;
+    line-height: 1.45;
+    opacity: 0.92;
   }
 
   .duel {
@@ -357,6 +366,11 @@
     width: 100%;
   }
 
+  .btn-row.champ-actions {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+  }
+
   .btn {
     appearance: none;
     border: 1px solid var(--line);
@@ -473,6 +487,9 @@
     box-shadow: 0 4px 14px rgba(138, 79, 98, 0.08);
   }
   .chat-link:active { transform: scale(0.98); }
+
+  /* The prompt: chat link only works inside the Pickle mini-app. */
+  html[data-env="web"] #lbl-chat-link { display: none !important; }
 
   .share-actions {
     display: flex;
@@ -739,6 +756,18 @@
   [dir="rtl"] .rank-stat { text-align: left; }
   [dir="rtl"] .trait-pct { text-align: left; }
   [dir="rtl"] .letter-tag { left: auto; right: 10px; }
+  /* Keep numeric age ranges (10–19 · 20–29 · 30–39 · 40+) reading left-to-right in Arabic. */
+  [dir="rtl"] #age-row [data-a="10s"],
+  [dir="rtl"] #age-row [data-a="20s"],
+  [dir="rtl"] #age-row [data-a="30s"],
+  [dir="rtl"] #age-row [data-a="40p"],
+  [dir="rtl"] #filter-strip [data-f="10s"],
+  [dir="rtl"] #filter-strip [data-f="20s"],
+  [dir="rtl"] #filter-strip [data-f="30s"],
+  [dir="rtl"] #filter-strip [data-f="40p"] {
+    direction: ltr;
+    unicode-bidi: isolate;
+  }
 
   .report-meta {
     margin-top: 10px;
@@ -769,45 +798,46 @@
     </select>
   </div>
   <header>
-    <h1 id="ui-title">16강 스타일 월드컵</h1>
-    <p class="subtitle" id="ui-subtitle">망설임 시간까지 재는 무의식 취향 판독기 · 16강→8강→4강→결승 풀 토너먼트 + 한 장 취향 리포트!</p>
+    <h1 id="ui-title">Style World Cup (16)</h1>
+    <p class="subtitle" id="ui-subtitle">Measure hesitation time for your instinctual taste · R16→QF→SF→Final + 1-page report!</p>
   </header>
 
-  <nav class="tabs" id="tabs-nav" role="tablist" aria-label="화면 전환">
-    <button class="tab" id="tab-play" role="tab" aria-selected="true" type="button">월드컵 플레이</button>
-    <button class="tab" id="tab-stats" role="tab" aria-selected="false" type="button">누적 랭킹 · 갤러리</button>
+  <nav class="tabs" id="tabs-nav" role="tablist" aria-label="Switch view">
+    <button class="tab" id="tab-play" role="tab" aria-selected="true" type="button">Play Tournament</button>
+    <button class="tab" id="tab-stats" role="tab" aria-selected="false" type="button">Rankings · Gallery</button>
   </nav>
 
   <section class="panel active" id="panel-play">
-    <div class="profile-bar" id="profile-bar" aria-label="참여자 정보">
+    <div class="profile-bar" id="profile-bar" aria-label="Participant info">
       <div class="profile-row" id="gender-row">
-        <span class="profile-label" id="lbl-gender">성별</span>
-        <button class="chip-btn" data-g="m" type="button">남성</button>
-        <button class="chip-btn" data-g="f" type="button">여성</button>
-        <button class="chip-btn" data-g="u" type="button">선택 안 함</button>
+        <span class="profile-label" id="lbl-gender">Gender</span>
+        <button class="chip-btn" data-g="m" type="button">Male</button>
+        <button class="chip-btn" data-g="f" type="button">Female</button>
+        <button class="chip-btn" data-g="u" type="button">Prefer not to say</button>
         <label class="check-chip" for="chk-same">
           <input type="checkbox" id="chk-same">
-          <span id="lbl-same">동성</span>
+          <span id="lbl-same">Same-sex</span>
         </label>
       </div>
       <div class="profile-row" id="age-row">
-        <span class="profile-label" id="lbl-age">연령대</span>
-        <button class="chip-btn alt" data-a="10s" type="button">10대</button>
-        <button class="chip-btn alt" data-a="20s" type="button">20대</button>
-        <button class="chip-btn alt" data-a="30s" type="button">30대</button>
-        <button class="chip-btn alt" data-a="40p" type="button">40대+</button>
-        <button class="chip-btn alt" data-a="u" type="button">선택 안 함</button>
+        <span class="profile-label" id="lbl-age">Age</span>
+        <button class="chip-btn alt" data-a="10s" type="button">10s</button>
+        <button class="chip-btn alt" data-a="20s" type="button">20s</button>
+        <button class="chip-btn alt" data-a="30s" type="button">30s</button>
+        <button class="chip-btn alt" data-a="40p" type="button">40+</button>
+        <button class="chip-btn alt" data-a="u" type="button">Prefer not to say</button>
       </div>
     </div>
 
     <div class="status-bar">
-      <span class="stage-pill" id="stage-label">16강 · 1 / 8 경기</span>
-      <span class="timer-pill" id="timer-label">0.0초</span>
+      <span class="stage-pill" id="stage-label">Round of 16 · Match 1 / 8</span>
+      <span class="timer-pill" id="timer-label">0.0s</span>
     </div>
 
     <div class="card" id="arena-card">
-      <h2 class="round-q" id="match-q">더 끌리는 분위기는?</h2>
-      <p class="round-hint" id="match-hint">사진을 톡 누르면 바로 선택되고, 반응 속도(초)가 기록돼요</p>
+      <h2 class="round-q" id="match-q">Which vibe pulls you in?</h2>
+      <p class="round-hint" id="match-hint">Tap a portrait to pick — your reaction time (s) is measured!</p>
+      <p class="round-warm" id="match-warm">No right answers — just pick what pulls you first</p>
 
       <div class="duel">
         <button class="fighter" id="btn-left" type="button">
@@ -837,76 +867,78 @@
     </div>
 
     <div class="card champ-card" id="champ-card">
-      <p class="round-hint" id="lbl-champ-eyebrow" style="margin:0;">이번 월드컵 최종 우승</p>
+      <p class="round-hint" id="lbl-champ-eyebrow" style="margin:0;">Tournament Champion</p>
       <div class="champ-img"><img id="champ-img" src="char-01.png" alt=""></div>
-      <h2 class="champ-title" id="champ-title">우승: 01</h2>
+      <h2 class="champ-title" id="champ-title">Champion: 01</h2>
 
       <div class="insight-grid">
         <div class="insight-box">
-          <div class="insight-label" id="lbl-fast">무의식 초고속 픽</div>
+          <div class="insight-label" id="lbl-fast">Fastest Instinct Pick</div>
           <div class="insight-val" id="insight-fast">-</div>
         </div>
         <div class="insight-box">
-          <div class="insight-label" id="lbl-slow">가장 치열했던 대결</div>
+          <div class="insight-label" id="lbl-slow">Closest Matchup</div>
           <div class="insight-val" id="insight-slow">-</div>
         </div>
       </div>
 
       <div class="report-card" id="report-card">
-        <p class="report-eyebrow" id="lbl-report-eyebrow">한 장 취향 성향 리포트</p>
+        <p class="report-eyebrow" id="lbl-report-eyebrow">1-Page Taste Report</p>
         <h3 class="report-type" id="report-type">-</h3>
         <p class="report-desc" id="report-desc"></p>
         <div class="trait-list" id="trait-list"></div>
         <div class="report-meta">
-          <span id="report-speed">평균 반응: -</span>
-          <span id="report-seg">그룹: 전체</span>
+          <span id="report-speed">Avg. reaction: —</span>
+          <span id="report-seg">Group: All</span>
         </div>
       </div>
 
-      <div class="btn-row">
-        <button class="btn" id="btn-save-report" type="button">리포트 저장</button>
-        <button class="btn" id="btn-to-stats" type="button">랭킹 보기</button>
-        <button class="btn primary" id="btn-restart" type="button">새 대진 다시하기</button>
+      <div class="btn-row champ-actions">
+        <button class="btn" id="btn-save-report" type="button">Save Report</button>
+        <button class="btn" id="btn-copy-summary" type="button">Copy results</button>
+        <button class="btn" id="btn-to-stats" type="button">View Rankings</button>
+        <button class="btn primary" id="btn-restart" type="button">Play Again</button>
       </div>
     </div>
   </section>
 
   <section class="panel" id="panel-stats">
     <div class="card">
-      <h2 class="section-title" id="lbl-rank-title">누적 승수 · 우승 랭킹</h2>
-      <div class="filter-strip" id="filter-strip" aria-label="랭킹 필터">
-        <button class="chip-btn active" data-f="all" type="button">전체</button>
-        <button class="chip-btn" data-f="m" type="button">남성</button>
-        <button class="chip-btn" data-f="f" type="button">여성</button>
-        <button class="chip-btn" data-f="same" type="button">동성</button>
-        <button class="chip-btn alt" data-f="10s" type="button">10대</button>
-        <button class="chip-btn alt" data-f="20s" type="button">20대</button>
-        <button class="chip-btn alt" data-f="30s" type="button">30대</button>
-        <button class="chip-btn alt" data-f="40p" type="button">40대+</button>
+      <h2 class="section-title" id="lbl-rank-title">Win Totals · Champion Ranking</h2>
+      <div class="filter-strip" id="filter-strip" aria-label="Ranking filter">
+        <button class="chip-btn active" data-f="all" type="button">All</button>
+        <button class="chip-btn" data-f="m" type="button">Male</button>
+        <button class="chip-btn" data-f="f" type="button">Female</button>
+        <button class="chip-btn" data-f="same" type="button">Same-sex</button>
+        <button class="chip-btn alt" data-f="10s" type="button">10s</button>
+        <button class="chip-btn alt" data-f="20s" type="button">20s</button>
+        <button class="chip-btn alt" data-f="30s" type="button">30s</button>
+        <button class="chip-btn alt" data-f="40p" type="button">40+</button>
       </div>
-      <p class="seg-summary" id="seg-summary">전체 누적 기록</p>
+      <p class="seg-summary" id="seg-summary">All · based on 0 plays</p>
       <div class="rank-list" id="rank-list"></div>
       <div style="margin-top:12px;">
-        <button class="btn danger" id="btn-reset-ask" type="button" style="width:100%;">누적 기록 초기화</button>
+        <button class="btn danger" id="btn-reset-ask" type="button" style="width:100%;">Reset Records</button>
         <div class="confirm-row" id="confirm-row">
-          <button class="btn" id="btn-reset-cancel" type="button">취소</button>
-          <button class="btn danger" id="btn-reset-confirm" type="button">정말 초기화</button>
+          <button class="btn" id="btn-reset-cancel" type="button">Cancel</button>
+          <button class="btn danger" id="btn-reset-confirm" type="button">Confirm Reset</button>
         </div>
       </div>
     </div>
 
     <div class="card">
-      <h2 class="section-title" id="lbl-gallery-title">16장 일러스트 한눈에 보기</h2>
+      <h2 class="section-title" id="lbl-gallery-title">All 16 Illustrations</h2>
       <div class="gallery" id="gallery"></div>
     </div>
 
     <div class="share-actions">
-      <a class="chat-link" id="lbl-chat-link" href="prompt:16강 스타일 월드컵 누적 결과를 보고 코멘트해 줘">결과를 채팅으로 보내기</a>
-      <button class="btn copy-btn" id="btn-copy-summary" type="button">결과 복사</button>
-      <div class="copy-toast" id="copy-toast" role="status" aria-live="polite"></div>
-      <div class="copy-box" id="copy-summary-box" hidden></div>
+      <a class="chat-link" id="lbl-chat-link" href="prompt:Look at my Style World Cup results and leave a comment">Send Results to Chat</a>
+      <button class="btn copy-btn" id="btn-copy-summary-stats" type="button">Copy results</button>
     </div>
   </section>
+
+  <div class="copy-toast" id="copy-toast" role="status" aria-live="polite"></div>
+  <div class="copy-box" id="copy-summary-box" hidden></div>
 </div>
 
 <script>
@@ -1020,8 +1052,17 @@
   const filterStrip = document.getElementById("filter-strip");
   const segSummary = document.getElementById("seg-summary");
   const btnCopySummary = document.getElementById("btn-copy-summary");
+  const btnCopySummaryStats = document.getElementById("btn-copy-summary-stats");
+  const copyButtons = [btnCopySummary, btnCopySummaryStats].filter(Boolean);
   const copyToast = document.getElementById("copy-toast");
   const copyBox = document.getElementById("copy-summary-box");
+  const matchWarm = document.getElementById("match-warm");
+
+  // Public web (GitHub Pages / ollalab.com / a saved file in a browser) vs the Pickle mini-app screen.
+  // A `prompt:` link only works inside the Pickle app, so it is hidden on public web hosts.
+  const PUBLIC_WEB_HOST_RE = /(^|\.)(github\.io|ollalab\.com)$/i;
+  const IS_WEB = PUBLIC_WEB_HOST_RE.test(location.hostname) || location.protocol === "file:";
+  document.documentElement.dataset.env = IS_WEB ? "web" : "pickle";
 
   const GENDERS = ["m", "f", "u"];
   const AGES = ["10s", "20s", "30s", "40p", "u"];
@@ -1183,6 +1224,7 @@
     stageLabel.textContent = stageText();
     matchQ.textContent = questionText();
     matchHint.textContent = t.hint;
+    if (matchWarm) matchWarm.textContent = t.warm;
 
     imgLeft.src = L.img;
     imgLeft.alt = fillFmt(t.altIllustFmt, { n: L.name });
@@ -1633,6 +1675,10 @@
     return lines.join("\n");
   }
 
+  function setCopyButtonsLabel(text) {
+    copyButtons.forEach((b) => { b.textContent = text; });
+  }
+
   let copyToastTimer = null;
   function showCopyToast(msg) {
     if (!copyToast) return;
@@ -1641,7 +1687,7 @@
     if (copyToastTimer !== null) clearTimeout(copyToastTimer);
     copyToastTimer = setTimeout(() => {
       copyToast.classList.remove("show");
-      if (btnCopySummary) btnCopySummary.textContent = ui().copySummary;
+      setCopyButtonsLabel(ui().copySummary);
     }, 2200);
   }
 
@@ -1667,11 +1713,11 @@
       copyBox.hidden = false;
     }
     const done = () => {
-      if (btnCopySummary) btnCopySummary.textContent = ui().copyDone;
+      setCopyButtonsLabel(ui().copyDone);
       showCopyToast(ui().copyDone);
     };
     const fail = () => {
-      if (btnCopySummary) btnCopySummary.textContent = ui().copySummary;
+      setCopyButtonsLabel(ui().copySummary);
       showCopyToast(ui().copyHint);
     };
     if (navigator.clipboard && navigator.clipboard.writeText) {
@@ -1706,7 +1752,7 @@
   btnToStats.addEventListener("click", () => showTab("stats"));
   btnRestart.addEventListener("click", () => initTournament());
   btnSaveReport.addEventListener("click", () => downloadReportImage());
-  if (btnCopySummary) btnCopySummary.addEventListener("click", copySummary);
+  copyButtons.forEach((b) => b.addEventListener("click", copySummary));
 
   btnResetAsk.addEventListener("click", () => {
     confirmRow.classList.add("show");
@@ -1744,6 +1790,7 @@
       gender: "성별", age: "연령대", m: "남성", f: "여성", u: "선택 안 함", same: "동성",
       all: "전체", "10s": "10대", "20s": "20대", "30s": "30대", "40p": "40대+", segAll: "전체",
       q: "더 끌리는 분위기는?", hint: "사진을 톡 누르면 바로 선택되고, 반응 속도(초)가 기록돼요",
+      warm: "정답은 없으니 끌리는 대로 편하게 골라 보세요",
       champEyebrow: "이번 월드컵 최종 우승", fast: "무의식 초고속 픽", slow: "가장 치열했던 대결",
       reportEyebrow: "한 장 취향 성향 리포트", saveReport: "리포트 저장", toStats: "랭킹 보기", restart: "새 대진 다시하기",
       resetAsk: "누적 기록 초기화", cancel: "취소", resetConfirm: "정말 초기화",
@@ -1788,6 +1835,7 @@
       gender: "Gender", age: "Age", m: "Male", f: "Female", u: "Prefer not to say", same: "Same-sex",
       all: "All", "10s": "10s", "20s": "20s", "30s": "30s", "40p": "40+", segAll: "All",
       q: "Which vibe pulls you in?", hint: "Tap a portrait to pick — your reaction time (s) is measured!",
+      warm: "No right answers — just pick what pulls you first",
       champEyebrow: "Tournament Champion", fast: "Fastest Instinct Pick", slow: "Closest Matchup",
       reportEyebrow: "1-Page Taste Report", saveReport: "Save Report", toStats: "View Rankings", restart: "Play Again",
       resetAsk: "Reset Records", cancel: "Cancel", resetConfirm: "Confirm Reset",
@@ -1833,7 +1881,7 @@
       ],
       descs: {
         "01": "Long waves · Cream knit scarf", "02": "Black bob · Cream tailored jacket", "03": "Low bun · Rose-gold octagon glasses", "04": "High ponytail · Pink sporty hoodie",
-        "05": "Short pixie cut · Round dark glasses", "06": "Sleek bob · emerald blazer", "07": "Ivory ball cap · Loose hoodie", "08": "Sheer bangs · Mint lounge cardigan",
+        "05": "Short pixie cut · Round dark glasses", "06": "Sleek bob · Emerald blazer", "07": "Ivory ball cap · Loose hoodie", "08": "Sheer bangs · Mint lounge cardigan",
         "09": "Shoulder layers · Navy striped knit", "10": "Brown curl half-up · Yellow floral dress", "11": "Rose-pink ombré · Camel open cardigan", "12": "Neat straight hair · Clear-frame glasses",
         "13": "Pink silk hijab · Embroidered blouse", "14": "Natural curls · Denim jacket", "15": "Braid updo · Camel trench coat", "16": "Golden blonde · Olive knit"
       }
@@ -1845,6 +1893,7 @@
       gender: "Género", age: "Edad", m: "Hombre", f: "Mujer", u: "Sin especificar", same: "Mismo sexo",
       all: "Todos", "10s": "10s", "20s": "20s", "30s": "30s", "40p": "40+", segAll: "Todos",
       q: "¿Qué vibra te atrae más?", hint: "Toca una foto para elegir — se mide tu velocidad (s).",
+      warm: "No hay respuestas correctas — elige lo que te atraiga primero",
       champEyebrow: "Campeona del Torneo", fast: "Elección Instintiva", slow: "Duelo Más Reñido",
       reportEyebrow: "Informe de Gusto", saveReport: "Guardar", toStats: "Ver Ranking", restart: "Jugar de Nuevo",
       resetAsk: "Reiniciar Registros", cancel: "Cancelar", resetConfirm: "Confirmar",
@@ -1875,7 +1924,7 @@
         "클래식": { title: "Fan de la elegancia clásica", desc: "Tu gusto es una elegancia pulida que no pasa de moda." }
       },
       questions: [
-        "¿A quién te atrae más a primera vista?",
+        "¿Quién te atrae más a primera vista?",
         "¿Con quién irías a una cafetería el fin de semana?",
         "¿Quién tiene vibra de acompañante para un paseo al atardecer?",
         "¿A qué foto va primero tu dedo?",
@@ -1890,7 +1939,7 @@
       ],
       descs: {
         "01": "Ondas largas · Bufanda de punto crema", "02": "Bob negro · Chaqueta entallada crema", "03": "Moño bajo · Gafas octogonales oro rosa", "04": "Coleta alta · Sudadera deportiva rosa",
-        "05": "Pixie corto · Gafas redondas oscuras", "06": "Bob liso · blazer esmeralda", "07": "Gorra beige · Sudadera holgada", "08": "Flequillo transparente · Cárdigan menta de estar en casa",
+        "05": "Pixie corto · Gafas redondas oscuras", "06": "Bob liso · Blazer esmeralda", "07": "Gorra beige · Sudadera holgada", "08": "Flequillo transparente · Cárdigan menta de estar en casa",
         "09": "Capas al hombro · Punto a rayas azul marino", "10": "Rizos castaños medio recogidos · Vestido amarillo de flores", "11": "Ombré rosa · Cárdigan abierto camel", "12": "Pelo liso pulcro · Gafas transparentes",
         "13": "Hiyab de seda rosa · Blusa bordada", "14": "Rizos naturales · Chaqueta de mezclilla", "15": "Recogido de trenzas · Gabardina camel", "16": "Rubia dorada · Punto oliva"
       }
@@ -1902,6 +1951,7 @@
       gender: "性别", age: "年龄", m: "男性", f: "女性", u: "不选", same: "同性",
       all: "全部", "10s": "10-19岁", "20s": "20多岁", "30s": "30多岁", "40p": "40岁+", segAll: "全部",
       q: "更喜欢哪种氛围？", hint: "轻点图片即可选择，并自动记录反应时间（秒）",
+      warm: "没有标准答案，凭直觉轻松选择即可",
       champEyebrow: "本届最终冠军", fast: "最速直觉选择", slow: "最纠结对决",
       reportEyebrow: "一页审美倾向报告", saveReport: "保存报告", toStats: "查看排名", restart: "再来一局",
       resetAsk: "重置累计记录", cancel: "取消", resetConfirm: "确认重置",
@@ -1959,6 +2009,7 @@
       gender: "性別", age: "年代", m: "男性", f: "女性", u: "未選択", same: "同性",
       all: "すべて", "10s": "10代", "20s": "20代", "30s": "30代", "40p": "40代+", segAll: "すべて",
       q: "どちらの雰囲気が好き？", hint: "タップで即選択・反応速度（秒）を記録します",
+      warm: "正解はないので、直感で気軽に選んでくださいね",
       champEyebrow: "今回の優勝", fast: "最速の直感ピック", slow: "一番迷った対決",
       reportEyebrow: "1枚テイストレポート", saveReport: "レポート保存", toStats: "ランキングを見る", restart: "もう一度遊ぶ",
       resetAsk: "記録をリセット", cancel: "キャンセル", resetConfirm: "リセット確定",
@@ -2014,8 +2065,9 @@
       subtitle: "قياس زمن التردد لاكتشاف ذوقك اللاواعي · دور الـ16 ← النهائي + تقرير صفحة واحدة!",
       tabPlay: "العب الآن", tabStats: "الترتيب · المعرض",
       gender: "الجنس", age: "العمر", m: "ذكر", f: "أنثى", u: "غير محدد", same: "نفس الجنس",
-      all: "الكل", "10s": "10+", "20s": "20+", "30s": "30+", "40p": "40+", segAll: "الكل",
+      all: "الكل", "10s": "10–19", "20s": "20–29", "30s": "30–39", "40p": "40+", segAll: "الكل",
       q: "أي أسلوب يجذبك أكثر؟", hint: "اضغط على الصورة للاختيار وسيتم قياس سرعة رد فعلك (ث)",
+      warm: "لا توجد إجابة صحيحة — اختر ما يجذبك أولًا ببساطة",
       champEyebrow: "بطلة الجولة", fast: "أسرع اختيار عفوي", slow: "أصعب مواجهة",
       reportEyebrow: "تقرير الذوق في صفحة", saveReport: "حفظ التقرير", toStats: "عرض الترتيب", restart: "إعادة اللعب",
       resetAsk: "مسح السجلات", cancel: "إلغاء", resetConfirm: "تأكيد المسح",
@@ -2053,7 +2105,7 @@
         "مع من سيكون الحديث أسهل؟",
         "من ترشحه لصورة الملف الشخصي؟",
         "من يعكس روح الموسم أجمل؟",
-        "أسلوب من تجعلك عينك تتوقف عنده؟",
+        "أسلوب من يجعل عينك تتوقف عنده؟",
         "من يبدو أنه سيبقى في ذاكرتك طويلاً؟",
         "من يشبه مزاجك اليوم؟",
         "قبل النهائي مباشرة، آخر حيرة!",
@@ -2073,6 +2125,7 @@
       gender: "Genre", age: "Âge", m: "Homme", f: "Femme", u: "Non précisé", same: "Même sexe",
       all: "Tous", "10s": "10s", "20s": "20s", "30s": "30s", "40p": "40+", segAll: "Tous",
       q: "Quelle ambiance vous attire ?", hint: "Touchez un portrait — le temps de réaction (s) est mesuré.",
+      warm: "Pas de bonne réponse — choisissez simplement ce qui vous attire en premier",
       champEyebrow: "Grande Gagnante", fast: "Choix Instinctif", slow: "Duel le Plus Serré",
       reportEyebrow: "Rapport de Goût", saveReport: "Enregistrer", toStats: "Classement", restart: "Rejouer",
       resetAsk: "Réinitialiser", cancel: "Annuler", resetConfirm: "Confirmer",
@@ -2118,7 +2171,7 @@
       ],
       descs: {
         "01": "Longues ondulations · Écharpe en maille crème", "02": "Bob noir · Veste tailleur crème", "03": "Chignon bas · Lunettes octogonales or rose", "04": "Queue de cheval haute · Sweat à capuche sport rose",
-        "05": "Pixie court · Lunettes rondes foncées", "06": "Carré lisse · blazer émeraude", "07": "Casquette ivoire · Sweat à capuche décontracté", "08": "Frange transparente · Gilet de détente menthe",
+        "05": "Pixie court · Lunettes rondes foncées", "06": "Carré lisse · Blazer émeraude", "07": "Casquette ivoire · Sweat à capuche décontracté", "08": "Frange transparente · Gilet de détente menthe",
         "09": "Superpositions aux épaules · Maille rayée marine", "10": "Boucles brunes mi-attachées · Robe jaune fleurie", "11": "Ombré rose · Gilet ouvert camel", "12": "Cheveux lisses bien coiffés · Lunettes transparentes",
         "13": "Hijab en soie rose · Blouse brodée", "14": "Boucles naturelles · Veste en jean", "15": "Chignon tressé · Trench-coat camel", "16": "Blonde dorée · Maille olive"
       }
@@ -2130,6 +2183,7 @@
       gender: "Gênero", age: "Idade", m: "Homem", f: "Mulher", u: "Não informar", same: "Mesmo sexo",
       all: "Todos", "10s": "10s", "20s": "20s", "30s": "30s", "40p": "40+", segAll: "Todos",
       q: "Qual vibe mais combina?", hint: "Toque em uma imagem — seu tempo de resposta (s) é medido.",
+      warm: "Não há resposta certa — escolha o que chamar sua atenção primeiro",
       champEyebrow: "Campeã do Torneio", fast: "Escolha Instintiva", slow: "Duelo Mais Acirrado",
       reportEyebrow: "Relatório de Estilo", saveReport: "Salvar", toStats: "Ver Ranking", restart: "Jogar Novamente",
       resetAsk: "Limpar Registros", cancel: "Cancelar", resetConfirm: "Confirmar",
@@ -2175,7 +2229,7 @@
       ],
       descs: {
         "01": "Ondas longas · Cachecol de tricô creme", "02": "Bob preto · Blazer alfaiataria creme", "03": "Coque baixo · Óculos octogonais ouro rosé", "04": "Rabo de cavalo alto · Moletom esportivo rosa",
-        "05": "Corte pixie curto · Óculos redondos escuros", "06": "Bob liso · blazer esmeralda", "07": "Boné marfim · Moletom solto", "08": "Franja transparente · Cardigã menta de casa",
+        "05": "Corte pixie curto · Óculos redondos escuros", "06": "Bob liso · Blazer esmeralda", "07": "Boné marfim · Moletom solto", "08": "Franja transparente · Cardigã menta de casa",
         "09": "Camadas no ombro · Tricô listrado azul-marinho", "10": "Cachos castanhos meio presos · Vestido amarelo floral", "11": "Ombré rosa · Cardigã aberto camel", "12": "Cabelo liso caprichado · Óculos transparentes",
         "13": "Hijab de seda rosa · Blusa bordada", "14": "Cachos naturais · Jaqueta jeans", "15": "Penteado de tranças · Sobretudo trench camel", "16": "Loira dourada · Tricô oliva"
       }
@@ -2185,8 +2239,9 @@
       subtitle: "Đo thời gian do dự để biết gu thật sự · Vòng 16→Chung kết + báo cáo 1 trang!",
       tabPlay: "Chơi ngay", tabStats: "Bảng xếp hạng · Ảnh",
       gender: "Giới tính", age: "Độ tuổi", m: "Nam", f: "Nữ", u: "Không chọn", same: "Đồng giới",
-      all: "Tất cả", "10s": "10+", "20s": "20+", "30s": "30+", "40p": "40+", segAll: "Tất cả",
+      all: "Tất cả", "10s": "10–19", "20s": "20–29", "30s": "30–39", "40p": "40+", segAll: "Tất cả",
       q: "Bạn thích phong thái nào hơn?", hint: "Chạm để chọn — tốc độ phản xạ (giây) được ghi lại.",
+      warm: "Không có đáp án đúng — cứ chọn theo cảm giác đầu tiên nhé",
       champEyebrow: "Quán quân", fast: "Chọn nhanh nhất", slow: "Cặp đấu khó nhất",
       reportEyebrow: "Báo cáo gu thẩm mỹ", saveReport: "Lưu báo cáo", toStats: "Xem xếp hạng", restart: "Chơi lại",
       resetAsk: "Đặt lại dữ liệu", cancel: "Hủy", resetConfirm: "Xác nhận",
@@ -2232,7 +2287,7 @@
       ],
       descs: {
         "01": "Tóc xoăn dài · Khăn len màu kem", "02": "Tóc bob đen · Áo khoác vest may đo màu kem", "03": "Búi thấp · Kính tám cạnh vàng hồng", "04": "Đuôi ngựa cao · Áo hoodie thể thao hồng",
-        "05": "Tóc pixie ngắn · Kính tròn gọng tối", "06": "Tóc bob thẳng · blazer xanh ngọc", "07": "Mũ lưỡi trai màu ngà · Áo hoodie suông", "08": "Mái thưa · Áo cardigan mint mặc nhà",
+        "05": "Tóc pixie ngắn · Kính tròn gọng tối", "06": "Tóc bob thẳng · Blazer xanh ngọc", "07": "Mũ lưỡi trai màu ngà · Áo hoodie suông", "08": "Mái thưa · Áo cardigan mint mặc nhà",
         "09": "Tóc tỉa lớp ngang vai · Áo len sọc xanh navy", "10": "Tóc xoăn nâu buộc nửa · Váy hoa vàng", "11": "Nhuộm ombre hồng · Áo cardigan camel dáng mở", "12": "Tóc thẳng gọn gàng · Kính gọng trong suốt",
         "13": "Khăn hijab lụa hồng · Áo sơ mi thêu", "14": "Tóc xoăn tự nhiên · Áo khoác denim", "15": "Tóc tết búi cao · Áo măng tô trench màu camel", "16": "Tóc vàng óng · Áo len màu ô liu"
       }
@@ -2268,6 +2323,7 @@
     setText("lbl-same", t.same);
     setText("match-q", t.q);
     setText("match-hint", t.hint);
+    setText("match-warm", t.warm);
     setText("lbl-champ-eyebrow", t.champEyebrow);
     setText("lbl-fast", t.fast);
     setText("lbl-slow", t.slow);
@@ -2281,7 +2337,7 @@
     setText("lbl-rank-title", t.rankTitle);
     setText("lbl-gallery-title", t.galleryTitle);
     setText("lbl-chat-link", t.chatLink);
-    setText("btn-copy-summary", t.copySummary);
+    setCopyButtonsLabel(t.copySummary);
     if (copyToastTimer !== null) { clearTimeout(copyToastTimer); copyToastTimer = null; }
     if (copyToast) copyToast.classList.remove("show");
 
@@ -2292,7 +2348,17 @@
     if (profBar) profBar.setAttribute("aria-label", t.ariaProfile);
     if (filterStrip) filterStrip.setAttribute("aria-label", t.ariaFilter);
     const chatLink = document.getElementById("lbl-chat-link");
-    if (chatLink) chatLink.setAttribute("href", "prompt:" + t.promptText);
+    if (chatLink) {
+      if (IS_WEB) {
+        chatLink.hidden = true;
+        chatLink.setAttribute("aria-hidden", "true");
+        chatLink.removeAttribute("href");
+      } else {
+        chatLink.hidden = false;
+        chatLink.removeAttribute("aria-hidden");
+        chatLink.setAttribute("href", "prompt:" + t.promptText);
+      }
+    }
 
     document.querySelectorAll("#gender-row [data-g]").forEach((b) => { if (t[b.dataset.g]) b.textContent = t[b.dataset.g]; });
     document.querySelectorAll("#age-row [data-a]").forEach((b) => { if (t[b.dataset.a]) b.textContent = t[b.dataset.a]; });
@@ -2314,9 +2380,12 @@
     langSelect.addEventListener("change", () => applyLang(langSelect.value));
   }
 
-  window.__swcpDebug = {
-    state: () => ({ phase, pIdx, matchLogLen: matchLog.length, isTransitioning })
-  };
+  // On public web hosts, Copy results becomes the primary share action (the prompt: chat
+  // link is hidden), so the champion screen leads with Save Report + Copy results.
+  if (IS_WEB) {
+    copyButtons.forEach((b) => b.classList.add("primary"));
+    btnRestart.classList.remove("primary");
+  }
 
   curLang = detectLang();
   applyLang(curLang);
