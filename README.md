@@ -80,6 +80,27 @@ cd style-worldcup
 # open index.html in your browser
 ```
 
+## Portrait Submissions & Contact
+
+Want to join a future bracket? Email a photo of **yourself** to **hello@ollalab.com**, and we
+may transform it into an AI watercolor character for Style World Cup. Four simple rules
+apply to every submission:
+
+- **Free, non-exclusive display license — Style World Cup only.** We reply by email first,
+  and only after you confirm (opt in) do you grant Olla Lab a **free, non-exclusive license**
+  to transform your photo into an AI illustration and display that artwork inside Style
+  World Cup. Nothing beyond that is licensed.
+- **Yourself, 18 or over.** Only photos of **yourself as an adult (18+)** can be submitted;
+  third-party photos are not accepted.
+- **Original deleted within 7 days; removal on request.** The original photo is
+  **permanently deleted within 7 days** after conversion, and you can ask for your character
+  to be removed at any time.
+- **No external AI training, no selling.** Your photo is **not sold** and **not used to train
+  external AI models**.
+
+Bugs, feature requests, removal requests and any other questions are welcome anytime at
+**hello@ollalab.com**.
+
 ## 한국어 요약
 
 16명의 **100% 창작 AI 가상 캐릭터**(수채화풍, 실존 인물 사진 없음)로 즐기는 9개 언어 지원
@@ -93,6 +114,24 @@ cd style-worldcup
 - 이미지: 모두 텍스트 프롬프트만으로 새로 생성한 가상 캐릭터 초상화(864×1152), 실존 인물·기존
   사진·로그·워터마크 없음
 - 라이선스: MIT
+
+## 캐릭터 참여 · 문의
+
+본인의 가장 멋진 사진을 **hello@ollalab.com**으로 보내 주시면, AI 수채화 캐릭터로 변환해
+월드컵 후보 등록을 검토해 드립니다. 모든 제출에는 아래 네 가지 원칙이 적용됩니다.
+
+- **무상·비독점 게시 이용 허락 (Style World Cup 한정)** — 사진을 받으면 먼저 확인 메일을
+  보내고, 회신으로 동의(opt-in)해 주신 경우에만 Style World Cup 안에서 AI 일러스트로
+  변환·게시하는 **무상·비독점 이용 허락**을 받습니다. 그 밖의 용도로는 이용하지 않습니다.
+- **본인·성인 확인** — 만 18세 이상 **본인 사진만** 제출할 수 있으며, 제3자 사진은 받지
+  않습니다.
+- **원본 즉시 파기 + 삭제 요청 보장** — 변환 후 원본 사진은 **7일 이내 영구 삭제**하며,
+  요청하시면 언제든 해당 **캐릭터를 내려 드립니다**.
+- **외부 AI 학습·판매 미사용** — 보내 주신 사진은 판매하지 않으며 외부 AI 학습에도 쓰지
+  않습니다.
+
+오류 제보, 기능 요청, 삭제 요청 및 기타 문의는 언제든지 **hello@ollalab.com**으로 보내
+주세요.
 
 ## License & Credits
 
