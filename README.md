@@ -1,142 +1,65 @@
-# Style World Cup (16) · 16강 스타일 월드컵
+# 24인 풀 · 랜덤 16강 스타일 월드컵 · AI 가상 캐릭터 공개용 패키지 (`style-worldcup-public`)
 
-**Live demo:** <https://hifund-commits.github.io/style-worldcup/>
+공개 배포(GitHub Public + GitHub Pages, 피클 미니앱 스토어, 외부 런칭 사이트)를 위해 만든 **100% 창작 가상 캐릭터 24인** 버전 스타일 월드컵입니다.
+매 게임마다 **24장 풀에서 Fisher–Yates 셔플로 16장을 무작위로 뽑아** 16강 → 8강 → 4강 → 결승 토너먼트를 치릅니다(한 대진 안에 같은 캐릭터가 두 번 나오지 않음).
 
-An interactive, 9-language A/B taste & style tournament. Sixteen **100% original
-AI-generated watercolor characters** face off in a random 16 → 8 → 4 → final bracket, and
-you pick your favorite in each pair. A one-page taste report and a champion ranking are
-yours at the end. **Zero backend, MIT licensed.**
+## 핵심 원칙
+- 24장 초상화(`char-01.webp` ~ `char-24.webp`)는 **텍스트 프롬프트만으로 새로 생성**한 가상의 여성 캐릭터입니다.
+- 실존 인물 사진, 기존 `mini-apps/ab-style-vote/`, `downloads/watercolor-illustrations-2026-12-31/` 등의 이미지를 전혀 사용하지 않았습니다(편집 `--edit` 미사용, 파일 복사 미사용).
+- 모든 초상화는 3:4 세로형(864×1152), 텍스트·로고·워터마크 없음, 동일한 부드러운 수채화·웹툰풍 스타일과 연분홍→크림→연노랑 그라데이션 배경입니다.
+- 배포용 이미지는 원본 PNG 마스터를 **WebP 품질 92**로 일괄 변환했습니다(장당 약 125~260 KB, 폴더 전체 약 5 MiB). PNG 마스터는 `downloads/style-worldcup-24-originals/`에 보관합니다.
 
-Preview: 16 fictional characters, 3:4 watercolor portraits, soft cream→blush gradient
-backgrounds.
+## 파일 구성
+| 파일 | 설명 |
+| --- | --- |
+| `index.html` | 9개 언어(KO·EN·ES·ZH·JA·AR(RTL)·FR·PT·VI) 지원 월드컵 미니앱 (단일 HTML) |
+| `char-01.webp` ~ `char-24.webp` | 가상 캐릭터 24인 초상화 (864×1152, 3:4, WebP) |
+| `README.md` | 이 문서 |
 
-## Languages
+미리보기(공개 전 검수용): `downloads/style-worldcup-public-24grid-2026-12-31.png` (4×6 컨택트 시트, 캐릭터 24인 한눈에 비교)
 
-`KO · EN · ES · ZH · JA · AR (RTL) · FR · PT · VI`
+## 캐릭터 로스터
+| ID | 이미지 | 설명 | 성향 |
+| --- | --- | --- | --- |
+| 01 | `char-01.webp` | 긴 웨이브 · 크림 니트 목도리 | 따뜻함 · 클래식 |
+| 02 | `char-02.webp` | 블랙 보브 · 크림 테일러드 재킷 | 시크·지적 · 클래식 |
+| 03 | `char-03.webp` | 로우 번 · 로즈골드 팔각 안경 | 시크·지적 · 따뜻함 |
+| 04 | `char-04.webp` | 하이 포니테일 · 핑크 스포티 후드 | 밝은 에너지 · 캐주얼 |
+| 05 | `char-05.webp` | 숏 픽시컷 · 라운드 다크 안경 | 시크·지적 · 캐주얼 |
+| 06 | `char-06.webp` | 똑단발 · 에메랄드 블레이저 | 클래식 · 따뜻함 |
+| 07 | `char-07.webp` | 아이보리 볼캡 · 루즈 후드 | 캐주얼 · 밝은 에너지 |
+| 08 | `char-08.webp` | 시스루 뱅 · 민트 라운지 가디건 | 따뜻함 · 캐주얼 |
+| 09 | `char-09.webp` | 숄더 레이어드 · 네이비 스트라이프 니트 | 클래식 · 밝은 에너지 |
+| 10 | `char-10.webp` | 브라운 컬 반묶음 · 옐로 플라워 원피스 | 밝은 에너지 · 따뜻함 |
+| 11 | `char-11.webp` | 로즈핑크 옴브레 · 카멜 오픈 가디건 | 밝은 에너지 · 시크·지적 |
+| 12 | `char-12.webp` | 단정한 생머리 · 투명 테 안경 | 시크·지적 · 클래식 |
+| 13 | `char-13.webp` | 핑크 실크 히잡 · 자수 블라우스 | 따뜻함 · 클래식 |
+| 14 | `char-14.webp` | 내추럴 컬 · 데님 재킷 | 캐주얼 · 밝은 에너지 |
+| 15 | `char-15.webp` | 브레이드 업두 · 카멜 트렌치 | 클래식 · 시크·지적 |
+| 16 | `char-16.webp` | 골든 블론드 · 올리브 니트 | 시크·지적 · 캐주얼 |
+| 17 | `char-17.webp` | 레이어드 울프컷 · 머스터드 니트 조끼 | 밝은 에너지 · 캐주얼 |
+| 18 | `char-18.webp` | 재스민 로우 브레이드 · 테라코타 튜닉 | 따뜻함 · 클래식 |
+| 19 | `char-19.webp` | 풍성한 다크 컬 · 세이지 랩 블라우스 | 따뜻함 · 밝은 에너지 |
+| 20 | `char-20.webp` | 라벤더 시폰 히잡 · 크림 울 코트 | 클래식 · 시크·지적 |
+| 21 | `char-21.webp` | 숏 테이퍼드 헤어 · 아이보리 터틀넥 | 시크·지적 · 캐주얼 |
+| 22 | `char-22.webp` | 딸기금발 루즈 브레이드 · 슬레이트블루 캐시미어 | 시크·지적 · 클래식 |
+| 23 | `char-23.webp` | 에어리 웨이브 숄더 헤어 · 코랄 코튼 블라우스 | 밝은 에너지 · 따뜻함 |
+| 24 | `char-24.webp` | 실버 스트릭 보브 · 차콜 블레이저 & 크림 스카프 | 클래식 · 시크·지적 |
 
-The interface switches language on the page; Arabic flips the layout to right-to-left
-automatically.
+## 기능
+- 성별 · 동성 선호 체크 · 연령대 필터
+- **24장 풀 → 매 게임 랜덤 16장 추첨(Fisher–Yates)** → 16강 → 8강 → 4강 → 결승 토너먼트
+- 반응 속도 타이머(초) 기록, 무의식 초고속 픽 · 가장 치열했던 대결 인사이트
+- 누적 승수 · 우승 랭킹(필터별), 24장 갤러리
+- 한 장 취향 성향 리포트(PNG 저장)
+- 9개 언어 전환(아랍어 RTL 자동 전환)
 
-## Features
+## 개인용 앱과의 기록 분리
+- 이 공개용 앱은 `localStorage` / `sessionStorage` 키 앞에 `swcpub_` 접두사를 붙여, 같은 도메인에 함께 올라가더라도 기존 개인용 `16강 스타일 월드컵`(`ab-style-vote`)의 누적 기록과 섞이지 않습니다.
+- 캐릭터 ID는 기존 `A`~`W` 대신 `01`~`24`를 사용합니다.
+- `01`~`16`의 기존 저장 기록(`swcpub_wins_01` 등)은 그대로 이어집니다. `17`~`24`는 새 ID로 추가됩니다.
 
-- Filters: gender, same-gender preference, age group
-- 16 → 8 → 4 → final random bracket tournament
-- Reaction-time timer (seconds) — fast "unconscious" picks and the closest-match insight
-- Win counters, champion ranking per filter, and a 16-character gallery
-- One-page taste report, saved as a PNG image
-- One-tap 9-language switch (Arabic RTL automatic)
-- Single self-contained `index.html` + 16 static PNGs — no build step, no dependencies
-
-## Privacy
-
-- **100% original AI-generated fictional portraits** — no real-person photos are used or
-  included anywhere in this repository.
-- **Zero tracking**: no analytics, no cookies, no ads, no external requests.
-- **Zero backend**: nothing is uploaded or collected. The app only reads and writes small
-  counters and preferences in your own browser's `localStorage` / `sessionStorage`
-  (key prefix `swcpub_`).
-- See [`SECURITY.md`](SECURITY.md) for the security policy and private reporting.
-
-## Character roster
-
-| ID | Image | Look | Vibe |
-|---|---|---|---|
-| 01 | `char-01.png` | Long waves · cream knit scarf | Warm · Classic |
-| 02 | `char-02.png` | Black bob · cream tailored jacket | Chic·Intellectual · Classic |
-| 03 | `char-03.png` | Low bun · rose-gold octagon glasses | Chic·Intellectual · Warm |
-| 04 | `char-04.png` | High ponytail · pink sporty hood | Bright energy · Casual |
-| 05 | `char-05.png` | Short pixie cut · round dark glasses | Chic·Intellectual · Casual |
-| 06 | `char-06.png` | Sleek bob · emerald blazer | Classic · Warm |
-| 07 | `char-07.png` | Ivory ball cap · loose hoodie | Casual · Bright energy |
-| 08 | `char-08.png` | See-through bangs · mint lounge cardigan | Warm · Casual |
-| 09 | `char-09.png` | Shoulder layers · navy stripe knit | Classic · Bright energy |
-| 10 | `char-10.png` | Brown curl half-up · yellow floral dress | Bright energy · Warm |
-| 11 | `char-11.png` | Rose-pink ombre · camel open cardigan | Bright energy · Chic·Intellectual |
-| 12 | `char-12.png` | Neat straight hair · clear-frame glasses | Chic·Intellectual · Classic |
-| 13 | `char-13.png` | Blush-pink silk hijab · embroidered blouse | Warm · Classic |
-| 14 | `char-14.png` | Natural curls · denim jacket | Casual · Bright energy |
-| 15 | `char-15.png` | Box-braid updo · camel trench | Classic · Chic·Intellectual |
-| 16 | `char-16.png` | Golden blonde · olive knit | Chic·Intellectual · Casual |
-
-All portraits: 864×1152 (3:4), no text, no logos, no watermarks.
-
-## Files
-
-| File | Description |
-|---|---|
-| `index.html` | The whole app — 9 languages, single file, no dependencies |
-| `char-01.png` ~ `char-16.png` | 16 fictional character portraits (864×1152) |
-| `SECURITY.md` | Security policy (zero backend, client-side storage only) |
-| `LICENSE` | MIT |
-
-## Run locally
-
-Download or clone the repository and open `index.html` in any modern browser. That's it —
-there is nothing to install or build.
-
-```bash
-git clone https://github.com/hifund-commits/style-worldcup.git
-cd style-worldcup
-# open index.html in your browser
-```
-
-## Portrait Submissions & Contact
-
-Want to join a future bracket? Email a photo of **yourself** to **hello@ollalab.com**, and we
-may transform it into an AI watercolor character for Style World Cup. Four simple rules
-apply to every submission:
-
-- **Free, non-exclusive display license — Style World Cup only.** We reply by email first,
-  and only after you confirm (opt in) do you grant Olla Lab a **free, non-exclusive license**
-  to transform your photo into an AI illustration and display that artwork inside Style
-  World Cup. Nothing beyond that is licensed.
-- **Yourself, 18 or over.** Only photos of **yourself as an adult (18+)** can be submitted;
-  third-party photos are not accepted.
-- **Original deleted within 7 days; removal on request.** The original photo is
-  **permanently deleted within 7 days** after conversion, and you can ask for your character
-  to be removed at any time.
-- **No external AI training, no selling.** Your photo is **not sold** and **not used to train
-  external AI models**.
-
-Bugs, feature requests, removal requests and any other questions are welcome anytime at
-**hello@ollalab.com**.
-
-## 한국어 요약
-
-16명의 **100% 창작 AI 가상 캐릭터**(수채화풍, 실존 인물 사진 없음)로 즐기는 9개 언어 지원
-16강 스타일 월드컵입니다. 서버·백엔드가 없고, 어떤 추적·분석 도구도 쓰지 않으며, 기록은
-브라우저의 `localStorage` / `sessionStorage`(`swcpub_` 접두사)에만 저장됩니다.
-
-- 라이브: <https://hifund-commits.github.io/style-worldcup/>
-- 언어: KO · EN · ES · ZH · JA · AR(RTL) · FR · PT · VI
-- 기능: 성별·연령·동성 선호 필터, 16강→8강→4강→결승 무작위 대진, 반응 속도 타이머,
-  누적 승수·우승 랭킹, 16장 갤러리, 한 장 취향 리포트(PNG 저장)
-- 이미지: 모두 텍스트 프롬프트만으로 새로 생성한 가상 캐릭터 초상화(864×1152), 실존 인물·기존
-  사진·로그·워터마크 없음
-- 라이선스: MIT
-
-## 캐릭터 참여 · 문의
-
-본인의 가장 멋진 사진을 **hello@ollalab.com**으로 보내 주시면, AI 수채화 캐릭터로 변환해
-월드컵 후보 등록을 검토해 드립니다. 모든 제출에는 아래 네 가지 원칙이 적용됩니다.
-
-- **무상·비독점 게시 이용 허락 (Style World Cup 한정)** — 사진을 받으면 먼저 확인 메일을
-  보내고, 회신으로 동의(opt-in)해 주신 경우에만 Style World Cup 안에서 AI 일러스트로
-  변환·게시하는 **무상·비독점 이용 허락**을 받습니다. 그 밖의 용도로는 이용하지 않습니다.
-- **본인·성인 확인** — 만 18세 이상 **본인 사진만** 제출할 수 있으며, 제3자 사진은 받지
-  않습니다.
-- **원본 즉시 파기 + 삭제 요청 보장** — 변환 후 원본 사진은 **7일 이내 영구 삭제**하며,
-  요청하시면 언제든 해당 **캐릭터를 내려 드립니다**.
-- **외부 AI 학습·판매 미사용** — 보내 주신 사진은 판매하지 않으며 외부 AI 학습에도 쓰지
-  않습니다.
-
-오류 제보, 기능 요청, 삭제 요청 및 기타 문의는 언제든지 **hello@ollalab.com**으로 보내
-주세요.
-
-## License & Credits
-
-MIT © 2026 **Olla Lab** ([ollalab.com](https://ollalab.com)) · GitHub
-[`@hifund-commits`](https://github.com/hifund-commits)
-
-Built by Olla Lab. Portraits were generated as original AI illustrations; the app is
-provided as-is under the MIT License (see [`LICENSE`](LICENSE)).
+## 배포 방법
+1. **GitHub Public + Pages**: 이 폴더의 `index.html`, `char-01.webp` ~ `char-24.webp`를 공개 저장소 `hifund-commits/style-worldcup`에 올리면 GitHub Pages로 서비스됩니다.
+2. **피클 미니앱 스토어**: 같은 파일들로 미니앱 `3df0bf21-e5d1-41ab-9333-b69f8ce0048e`를 `mini-app update`로 갱신합니다.
+3. 외부 런칭 사이트(Product Hunt 등)에는 `downloads/style-worldcup-public-24grid-2026-12-31.png` 또는 개별 `char-*.webp`/PNG 마스터를 미리보기 이미지로 사용할 수 있습니다.
