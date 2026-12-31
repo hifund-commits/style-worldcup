@@ -1,5 +1,7 @@
 # Style World Cup (16) · 16강 스타일 월드컵
 
+[![첫선 Verified Debut](https://cheotseon.com/expo/verified/entry-myb6b2g2-1s62r.svg)](https://cheotseon.com/expo/cert/CS-R1-E1582)
+
 **Live demo:** <https://hifund-commits.github.io/style-worldcup/>
 
 An interactive, 9-language A/B taste & style tournament. Twenty-four **100% original
