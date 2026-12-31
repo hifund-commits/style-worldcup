@@ -46,7 +46,7 @@ automatically.
 | 03 | `char-03.png` | Low bun · rose-gold octagon glasses | Chic·Intellectual · Warm |
 | 04 | `char-04.png` | High ponytail · pink sporty hood | Bright energy · Casual |
 | 05 | `char-05.png` | Short pixie cut · round dark glasses | Chic·Intellectual · Casual |
-| 06 | `char-06.png` | Long straight hair · pearl-button tweed jacket | Classic · Warm |
+| 06 | `char-06.png` | Sleek bob · emerald blazer | Classic · Warm |
 | 07 | `char-07.png` | Ivory ball cap · loose hoodie | Casual · Bright energy |
 | 08 | `char-08.png` | See-through bangs · mint lounge cardigan | Warm · Casual |
 | 09 | `char-09.png` | Shoulder layers · navy stripe knit | Classic · Bright energy |
