@@ -53,9 +53,9 @@ automatically.
 | 10 | `char-10.png` | Brown curl half-up · yellow floral dress | Bright energy · Warm |
 | 11 | `char-11.png` | Rose-pink ombre · camel open cardigan | Bright energy · Chic·Intellectual |
 | 12 | `char-12.png` | Neat straight hair · clear-frame glasses | Chic·Intellectual · Classic |
-| 13 | `char-13.png` | Long black hair · blush-pink embroidered blouse | Warm · Classic |
-| 14 | `char-14.png` | Short auburn waves · denim jacket | Casual · Bright energy |
-| 15 | `char-15.png` | Side part · camel trench collar | Classic · Chic·Intellectual |
+| 13 | `char-13.png` | Blush-pink silk hijab · embroidered blouse | Warm · Classic |
+| 14 | `char-14.png` | Natural curls · denim jacket | Casual · Bright energy |
+| 15 | `char-15.png` | Box-braid updo · camel trench | Classic · Chic·Intellectual |
 | 16 | `char-16.png` | Golden blonde · olive knit | Chic·Intellectual · Casual |
 
 All portraits: 864×1152 (3:4), no text, no logos, no watermarks.
