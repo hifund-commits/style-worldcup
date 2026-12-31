@@ -498,6 +498,26 @@
 
   .copy-toast.show { display: block; }
 
+  .copy-box {
+    display: block;
+    width: 100%;
+    white-space: pre-wrap;
+    word-break: break-word;
+    text-align: start;
+    font-size: 12.5px;
+    line-height: 1.5;
+    color: var(--ink);
+    background: var(--card);
+    border: 1px dashed var(--line);
+    border-radius: 12px;
+    padding: 10px 12px;
+    user-select: text;
+    -webkit-user-select: text;
+    -webkit-touch-callout: default;
+  }
+
+  .copy-box[hidden] { display: none; }
+
   .section-title {
     font-family: "Jua", "Pretendard", sans-serif;
     font-size: 20px;
@@ -884,6 +904,7 @@
       <a class="chat-link" id="lbl-chat-link" href="prompt:16강 스타일 월드컵 누적 결과를 보고 코멘트해 줘">결과를 채팅으로 보내기</a>
       <button class="btn copy-btn" id="btn-copy-summary" type="button">결과 복사</button>
       <div class="copy-toast" id="copy-toast" role="status" aria-live="polite"></div>
+      <div class="copy-box" id="copy-summary-box" hidden></div>
     </div>
   </section>
 </div>
@@ -1000,6 +1021,7 @@
   const segSummary = document.getElementById("seg-summary");
   const btnCopySummary = document.getElementById("btn-copy-summary");
   const copyToast = document.getElementById("copy-toast");
+  const copyBox = document.getElementById("copy-summary-box");
 
   const GENDERS = ["m", "f", "u"];
   const AGES = ["10s", "20s", "30s", "40p", "u"];
@@ -1520,6 +1542,10 @@
 
   function renderStats() {
     const t = ui();
+    if (copyBox) {
+      copyBox.hidden = true;
+      copyBox.textContent = "";
+    }
     const isAll = curFilter === "all";
     const totalPlays = isAll ? getNum("total_tournaments") : getNum(`st_${curFilter}`);
     segSummary.textContent = fillFmt(t.segSummaryFmt, { f: FILTER_LABEL[curFilter] || t.all, n: totalPlays });
@@ -1636,13 +1662,17 @@
 
   function copySummary() {
     const text = buildSummaryText();
+    if (copyBox) {
+      copyBox.textContent = text;
+      copyBox.hidden = false;
+    }
     const done = () => {
       if (btnCopySummary) btnCopySummary.textContent = ui().copyDone;
       showCopyToast(ui().copyDone);
     };
     const fail = () => {
       if (btnCopySummary) btnCopySummary.textContent = ui().copySummary;
-      showCopyToast(ui().copyFail);
+      showCopyToast(ui().copyHint);
     };
     if (navigator.clipboard && navigator.clipboard.writeText) {
       navigator.clipboard.writeText(text).then(done).catch(() => {
@@ -1732,7 +1762,7 @@
       canvasFast: "초고속 픽", canvasSlow: "가장 치열", canvasFooterFmt: "평균 반응: {s}초  ·  그룹: {g}",
       ariaLang: "언어", ariaTabs: "화면 전환", ariaProfile: "참여자 정보", ariaFilter: "랭킹 필터",
       promptText: "16강 스타일 월드컵 누적 결과를 보고 코멘트해 줘",
-      copySummary: "결과 복사", copyDone: "복사됨!", copyFail: "복사하지 못했어요",
+      copySummary: "결과 복사", copyDone: "복사됨!", copyFail: "복사하지 못했어요", copyHint: "결과를 아래에 표시했어요. 길게 눌러 복사하세요",
       copySummaryTotalFmt: "총 {n}판 참여", copyRankFmt: "{i}위 · {n} ({d}) — {w}승, 우승 {c}회",
       copyNoRecords: "아직 누적 기록이 없어요. 먼저 월드컵을 즐겨 보세요!",
       traits: { "따뜻함": "따뜻함", "시크·지적": "시크·지적", "밝은 에너지": "밝은 에너지", "캐주얼": "캐주얼", "클래식": "클래식" },
@@ -1776,7 +1806,7 @@
       canvasFast: "Fastest pick", canvasSlow: "Closest duel", canvasFooterFmt: "Avg. reaction: {s}s  ·  Group: {g}",
       ariaLang: "Language", ariaTabs: "Switch view", ariaProfile: "Participant info", ariaFilter: "Ranking filter",
       promptText: "Look at my Style World Cup results and leave a comment",
-      copySummary: "Copy results", copyDone: "Copied!", copyFail: "Couldn't copy",
+      copySummary: "Copy results", copyDone: "Copied!", copyFail: "Couldn't copy", copyHint: "Shown below — press and hold to copy",
       copySummaryTotalFmt: "{n} tournaments played", copyRankFmt: "#{i} · {n} ({d}) — {w} wins, {c} titles",
       copyNoRecords: "No records yet — play a tournament first!",
       traits: { "따뜻함": "Warm", "시크·지적": "Chic·Smart", "밝은 에너지": "Bright", "캐주얼": "Casual", "클래식": "Classic" },
@@ -1833,7 +1863,7 @@
       canvasFast: "Elección más rápida", canvasSlow: "Duelo más reñido", canvasFooterFmt: "Reacción media: {s}s  ·  Grupo: {g}",
       ariaLang: "Idioma", ariaTabs: "Cambiar vista", ariaProfile: "Datos del participante", ariaFilter: "Filtro de ranking",
       promptText: "Mira mis resultados del Mundial de Estilo y coméntalos",
-      copySummary: "Copiar resultado", copyDone: "¡Copiado!", copyFail: "No se pudo copiar",
+      copySummary: "Copiar resultado", copyDone: "¡Copiado!", copyFail: "No se pudo copiar", copyHint: "Mostrado abajo: mantén pulsado para copiar",
       copySummaryTotalFmt: "{n} partidas jugadas", copyRankFmt: "#{i} · {n} ({d}) — {w} vict., {c} títulos",
       copyNoRecords: "Aún no hay registros: ¡juega una partida primero!",
       traits: { "따뜻함": "Cálido", "시크·지적": "Chic", "밝은 에너지": "Radiante", "캐주얼": "Casual", "클래식": "Clásico" },
@@ -1890,7 +1920,7 @@
       canvasFast: "最速选择", canvasSlow: "最纠结对决", canvasFooterFmt: "平均反应：{s}秒  ·  分组：{g}",
       ariaLang: "语言", ariaTabs: "切换画面", ariaProfile: "参与者信息", ariaFilter: "排名筛选",
       promptText: "看看我16强风格世界杯的累计结果并点评一下吧",
-      copySummary: "复制结果", copyDone: "已复制！", copyFail: "复制失败",
+      copySummary: "复制结果", copyDone: "已复制！", copyFail: "复制失败", copyHint: "已显示在下方，长按即可复制",
       copySummaryTotalFmt: "累计参与 {n} 局", copyRankFmt: "第{i}名 · {n}（{d}）— {w}胜，冠军 {c}次",
       copyNoRecords: "还没有累计记录，先来玩一局吧！",
       traits: { "따뜻함": "温暖", "시크·지적": "知性", "밝은 에너지": "明媚", "캐주얼": "休闲", "클래식": "经典" },
@@ -1947,7 +1977,7 @@
       canvasFast: "最速ピック", canvasSlow: "一番迷った対決", canvasFooterFmt: "平均反応：{s}秒  ·  グループ：{g}",
       ariaLang: "言語", ariaTabs: "画面切替", ariaProfile: "参加者情報", ariaFilter: "ランキング絞り込み",
       promptText: "16強スタイル・ワールドカップの累計結果を見てコメントして",
-      copySummary: "結果をコピー", copyDone: "コピーしました！", copyFail: "コピーできませんでした",
+      copySummary: "結果をコピー", copyDone: "コピーしました！", copyFail: "コピーできませんでした", copyHint: "下に表示しました。長押しでコピーできます",
       copySummaryTotalFmt: "累計 {n} 回プレイ", copyRankFmt: "{i}位 · {n}（{d}）— {w}勝・優勝 {c}回",
       copyNoRecords: "まだ記録がありません。まずはワールドカップを楽しんでみてください！",
       traits: { "따뜻함": "温かみ", "시크·지적": "知的", "밝은 에너지": "明るい", "캐주얼": "カジュアル", "클래식": "クラシック" },
@@ -2004,7 +2034,7 @@
       canvasFast: "أسرع اختيار", canvasSlow: "أصعب مواجهة", canvasFooterFmt: "متوسط رد الفعل: {s} ث  ·  الفئة: {g}",
       ariaLang: "اللغة", ariaTabs: "تبديل العرض", ariaProfile: "بيانات المشارك", ariaFilter: "تصفية الترتيب",
       promptText: "انظر إلى نتائج كأس العالم للستايل واكتب تعليقًا",
-      copySummary: "نسخ النتيجة", copyDone: "تم النسخ!", copyFail: "تعذّر النسخ",
+      copySummary: "نسخ النتيجة", copyDone: "تم النسخ!", copyFail: "تعذّر النسخ", copyHint: "ظهرت النتيجة أدناه — اضغط مطولاً للنسخ",
       copySummaryTotalFmt: "عدد الجولات: {n}", copyRankFmt: "{i}. {n} ({d}) — {w} فوز، البطولة {c} مرة",
       copyNoRecords: "لا توجد سجلات بعد — العب جولة أولاً!",
       traits: { "따뜻함": "دافئ", "시크·지적": "أنيق·ذكي", "밝은 에너지": "مشرق", "캐주얼": "عفوي", "클래식": "كلاسيكي" },
@@ -2061,7 +2091,7 @@
       canvasFast: "Choix le plus rapide", canvasSlow: "Duel le plus serré", canvasFooterFmt: "Réaction moyenne : {s} s  ·  Groupe : {g}",
       ariaLang: "Langue", ariaTabs: "Changer de vue", ariaProfile: "Infos du participant", ariaFilter: "Filtre du classement",
       promptText: "Regardez mes résultats de la Coupe du Monde du Style et commentez-les",
-      copySummary: "Copier le résultat", copyDone: "Copié !", copyFail: "Impossible de copier",
+      copySummary: "Copier le résultat", copyDone: "Copié !", copyFail: "Impossible de copier", copyHint: "Affiché ci-dessous — appuyez longuement pour copier",
       copySummaryTotalFmt: "{n} parties jouées", copyRankFmt: "{i}. {n} ({d}) — {w} victoires, {c} titres",
       copyNoRecords: "Aucun résultat pour l'instant — jouez d'abord une partie !",
       traits: { "따뜻함": "Chaleureux", "시크·지적": "Chic", "밝은 에너지": "Lumineux", "캐주얼": "Décontracté", "클래식": "Classique" },
@@ -2118,7 +2148,7 @@
       canvasFast: "Escolha mais rápida", canvasSlow: "Duelo mais acirrado", canvasFooterFmt: "Reação média: {s} s  ·  Grupo: {g}",
       ariaLang: "Idioma", ariaTabs: "Trocar visualização", ariaProfile: "Dados do participante", ariaFilter: "Filtro do ranking",
       promptText: "Veja meus resultados da Copa do Estilo e comente",
-      copySummary: "Copiar resultado", copyDone: "Copiado!", copyFail: "Não foi possível copiar",
+      copySummary: "Copiar resultado", copyDone: "Copiado!", copyFail: "Não foi possível copiar", copyHint: "Mostrado abaixo — toque e segure para copiar",
       copySummaryTotalFmt: "{n} partidas jogadas", copyRankFmt: "{i}. {n} ({d}) — {w} vitórias, {c} títulos",
       copyNoRecords: "Ainda não há registros — jogue uma partida primeiro!",
       traits: { "따뜻함": "Acolhedor", "시크·지적": "Chic", "밝은 에너지": "Vibrante", "캐주얼": "Casual", "클래식": "Clássico" },
@@ -2175,7 +2205,7 @@
       canvasFast: "Chọn nhanh nhất", canvasSlow: "Cặp đấu khó nhất", canvasFooterFmt: "Phản xạ trung bình: {s} giây  ·  Nhóm: {g}",
       ariaLang: "Ngôn ngữ", ariaTabs: "Chuyển màn hình", ariaProfile: "Thông tin người chơi", ariaFilter: "Bộ lọc xếp hạng",
       promptText: "Xem kết quả World Cup Phong Cách của tôi và bình luận nhé",
-      copySummary: "Sao chép kết quả", copyDone: "Đã sao chép!", copyFail: "Không thể sao chép",
+      copySummary: "Sao chép kết quả", copyDone: "Đã sao chép!", copyFail: "Không thể sao chép", copyHint: "Đã hiển thị bên dưới — nhấn giữ để sao chép",
       copySummaryTotalFmt: "{n} lượt chơi", copyRankFmt: "{i}. {n} ({d}) — {w} thắng, {c} quán quân",
       copyNoRecords: "Chưa có dữ liệu — hãy chơi một lượt trước nhé!",
       traits: { "따뜻함": "Ấm áp", "시크·지적": "Thanh lịch", "밝은 에너지": "Tươi sáng", "캐주얼": "Tự nhiên", "클래식": "Cổ điển" },
