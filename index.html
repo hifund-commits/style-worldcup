@@ -297,6 +297,8 @@
     font-size: 12px;
     color: var(--muted);
     line-height: 1.3;
+    word-break: keep-all;
+    overflow-wrap: break-word;
   }
 
   .wildcard-note {
@@ -344,6 +346,8 @@
     font-family: "Jua", "Pretendard", sans-serif;
     font-size: 26px;
     margin: 0;
+    word-break: keep-all;
+    overflow-wrap: break-word;
   }
 
   .insight-grid {
@@ -579,6 +583,9 @@
     font-size: 11.5px;
     font-weight: 700;
     text-align: center;
+    line-height: 1.35;
+    word-break: keep-all;
+    overflow-wrap: break-word;
   }
 
   .profile-bar {
@@ -798,21 +805,21 @@
 <div class="wrap">
   <div class="top-lang-bar">
     <select id="lang-select" class="lang-select" aria-label="Language">
-      <option value="ko">🇰🇷 한국어</option>
-      <option value="en">🇺🇸 English</option>
-      <option value="es">🇪🇸 Español</option>
-      <option value="zh">🇨🇳 中文</option>
-      <option value="ja">🇯🇵 日本語</option>
-      <option value="ar">🇸🇦 العربية</option>
-      <option value="fr">🇫🇷 Français</option>
-      <option value="pt">🇧🇷 Português</option>
-      <option value="vi">🇻🇳 Tiếng Việt</option>
+      <option value="ko">KO · 한국어</option>
+      <option value="en">EN · English</option>
+      <option value="es">ES · Español</option>
+      <option value="zh">ZH · 中文</option>
+      <option value="ja">JA · 日本語</option>
+      <option value="ar">AR · العربية</option>
+      <option value="fr">FR · Français</option>
+      <option value="pt">PT · Português</option>
+      <option value="vi">VI · Tiếng Việt</option>
     </select>
   </div>
   <header>
     <h1 id="ui-title">Style World Cup (16)</h1>
     <p class="subtitle" id="ui-subtitle">Measure hesitation time for your instinctual taste · R16→QF→SF→Final + 1-page report!</p>
-    <p class="pool-note" id="pool-note">🎲 16 random of 29 cards</p>
+    <p class="pool-note" id="pool-note">🎲 16 random of 29 cards (24 watercolor + 5 oil)</p>
   </header>
 
   <nav class="tabs" id="tabs-nav" role="tablist" aria-label="Switch view">
@@ -1834,7 +1841,7 @@
       reportEyebrow: "한 장 취향 성향 리포트", saveReport: "리포트 저장", toStats: "랭킹 보기", restart: "새 대진 다시하기",
       resetAsk: "누적 기록 초기화", cancel: "취소", resetConfirm: "정말 초기화",
       galleryTitle: "29장 일러스트 한눈에 보기",
-      poolNote: "🎲 29장 중 랜덤 16장",
+      poolNote: "🎲 29장 중 랜덤 16장 (수채화 24 + 유채화 5)",
       rankTitle: "누적 승수 · 우승 랭킹", chatLink: "결과를 채팅으로 보내기",
       r16: "16강", r8: "8강", r4: "4강", final: "결승",
       stageFmt: "{r} · {i} / {n} 경기", stageFinal: "결승전", championStage: "우승 결정!", doneLabel: "완료",
@@ -1885,7 +1892,7 @@
       reportEyebrow: "1-Page Taste Report", saveReport: "Save Report", toStats: "View Rankings", restart: "Play Again",
       resetAsk: "Reset Records", cancel: "Cancel", resetConfirm: "Confirm Reset",
       galleryTitle: "All 29 Illustrations",
-      poolNote: "🎲 16 random of 29 cards",
+      poolNote: "🎲 16 random of 29 cards (24 watercolor + 5 oil)",
       rankTitle: "Win Totals · Champion Ranking", chatLink: "Send Results to Chat",
       r16: "Round of 16", r8: "Quarterfinal", r4: "Semifinal", final: "Final",
       stageFmt: "{r} · Match {i} / {n}", stageFinal: "Final", championStage: "Champion Decided!", doneLabel: "Done",
@@ -1949,7 +1956,7 @@
       reportEyebrow: "Informe de Gusto", saveReport: "Guardar", toStats: "Ver Ranking", restart: "Jugar de Nuevo",
       resetAsk: "Reiniciar Registros", cancel: "Cancelar", resetConfirm: "Confirmar",
       galleryTitle: "Las 29 Ilustraciones",
-      poolNote: "🎲 16 al azar de 29 cartas",
+      poolNote: "🎲 16 al azar de 29 cartas (24 acuarela + 5 óleo)",
       rankTitle: "Victorias acumuladas · Ranking de campeonas", chatLink: "Enviar al Chat",
       r16: "Octavos", r8: "Cuartos", r4: "Semifinal", final: "Final",
       stageFmt: "{r} · {i} / {n}", stageFinal: "Final", championStage: "¡Campeona decidida!", doneLabel: "Listo",
@@ -2013,7 +2020,7 @@
       reportEyebrow: "一页审美倾向报告", saveReport: "保存报告", toStats: "查看排名", restart: "再来一局",
       resetAsk: "重置累计记录", cancel: "取消", resetConfirm: "确认重置",
       galleryTitle: "29张插画一览",
-      poolNote: "🎲 29张中随机16张",
+      poolNote: "🎲 29张中随机16张（水彩24 + 油画5）",
       rankTitle: "累计胜场 · 冠军排名", chatLink: "发送结果到聊天",
       r16: "16强", r8: "8强", r4: "4强", final: "决赛",
       stageFmt: "{r} · {i} / {n} 场", stageFinal: "决赛", championStage: "冠军诞生！", doneLabel: "完成",
@@ -2077,7 +2084,7 @@
       reportEyebrow: "1枚テイストレポート", saveReport: "レポート保存", toStats: "ランキングを見る", restart: "もう一度遊ぶ",
       resetAsk: "記録をリセット", cancel: "キャンセル", resetConfirm: "リセット確定",
       galleryTitle: "29枚イラスト一覧",
-      poolNote: "🎲 29枚からランダム16枚",
+      poolNote: "🎲 29枚からランダム16枚（水彩24＋油彩5）",
       rankTitle: "累計勝利数・優勝ランキング", chatLink: "結果をチャットに送る",
       r16: "16強", r8: "8強", r4: "4強", final: "決勝",
       stageFmt: "{r} · {i} / {n} 試合", stageFinal: "決勝戦", championStage: "優勝決定！", doneLabel: "完了",
@@ -2141,7 +2148,7 @@
       reportEyebrow: "تقرير الذوق في صفحة", saveReport: "حفظ التقرير", toStats: "عرض الترتيب", restart: "إعادة اللعب",
       resetAsk: "مسح السجلات", cancel: "إلغاء", resetConfirm: "تأكيد المسح",
       galleryTitle: "عرض الـ29 رسمة",
-      poolNote: "🎲 16 عشوائية من 29",
+      poolNote: "🎲 16 عشوائية من 29 (24 لوحة مائية + 5 لوحات زيتية)",
       rankTitle: "إجمالي الانتصارات · ترتيب البطلات", chatLink: "إرسال النتيجة للدردشة",
       r16: "دور الـ16", r8: "ربع النهائي", r4: "نصف النهائي", final: "النهائي",
       stageFmt: "{r} · {i} / {n}", stageFinal: "النهائي", championStage: "تم تحديد البطلة!", doneLabel: "انتهى",
@@ -2205,7 +2212,7 @@
       reportEyebrow: "Rapport de Goût", saveReport: "Enregistrer", toStats: "Classement", restart: "Rejouer",
       resetAsk: "Réinitialiser", cancel: "Annuler", resetConfirm: "Confirmer",
       galleryTitle: "Les 29 Illustrations",
-      poolNote: "🎲 16 au hasard sur 29",
+      poolNote: "🎲 16 au hasard sur 29 (24 aquarelle + 5 huile)",
       rankTitle: "Victoires cumulées · Classement des championnes", chatLink: "Envoyer au Chat",
       r16: "Huitièmes", r8: "Quarts", r4: "Demi-finale", final: "Finale",
       stageFmt: "{r} · {i} / {n}", stageFinal: "Finale", championStage: "Grande gagnante !", doneLabel: "Terminé",
@@ -2253,7 +2260,7 @@
         "17": "Wolf cut dégradé · Gilet en maille moutarde", "18": "Tresse basse au jasmin · Tunique terracotta", "19": "Boucles foncées volumineuses · Blouse cache-cœur sauge", "20": "Hijab en mousseline lavande · Manteau en laine crème",
         "21": "Cheveux naturels courts et dégradés · Col roulé ivoire", "22": "Tresse lâche blond fraise · Cachemire bleu ardoise", "23": "Ondulations aériennes aux épaules · Blouse en coton corail", "24": "Carré aux mèches argentées · Blazer anthracite et foulard crème",
         "25": "Longues ondulations brunes · Pull rayé noir et avoine", "26": "Col roulé noir · Créoles dorées",
-        "27": "Ondulations blondes · Veste en jean clair", "28": "Longs cheveux noirs à frange invisible · Col rond gris",
+        "27": "Ondulations blondes · Veste en jean clair", "28": "Longs cheveux noirs à frange transparente · Col rond gris",
         "29": "Lunettes de soleil sur la tête · Veste en lin chocolat"
       }
     },
@@ -2269,7 +2276,7 @@
       reportEyebrow: "Relatório de Estilo", saveReport: "Salvar", toStats: "Ver Ranking", restart: "Jogar Novamente",
       resetAsk: "Limpar Registros", cancel: "Cancelar", resetConfirm: "Confirmar",
       galleryTitle: "Todas as 29 Ilustrações",
-      poolNote: "🎲 16 aleatórias de 29",
+      poolNote: "🎲 16 aleatórias de 29 (24 aquarela + 5 óleo)",
       rankTitle: "Vitórias acumuladas · Ranking de campeãs", chatLink: "Enviar ao Chat",
       r16: "Oitavas", r8: "Quartas", r4: "Semifinal", final: "Final",
       stageFmt: "{r} · {i} / {n}", stageFinal: "Final", championStage: "Campeã definida!", doneLabel: "Concluído",
@@ -2333,7 +2340,7 @@
       reportEyebrow: "Báo cáo gu thẩm mỹ", saveReport: "Lưu báo cáo", toStats: "Xem xếp hạng", restart: "Chơi lại",
       resetAsk: "Đặt lại dữ liệu", cancel: "Hủy", resetConfirm: "Xác nhận",
       galleryTitle: "Xem cả 29 minh họa",
-      poolNote: "🎲 16 ngẫu nhiên trong 29",
+      poolNote: "🎲 16 ngẫu nhiên trong 29 (24 màu nước + 5 sơn dầu)",
       rankTitle: "Tổng số trận thắng · Bảng xếp hạng quán quân", chatLink: "Gửi kết quả về chat",
       r16: "Vòng 16", r8: "Tứ kết", r4: "Bán kết", final: "Chung kết",
       stageFmt: "{r} · Trận {i} / {n}", stageFinal: "Chung kết", championStage: "Đã tìm ra quán quân!", doneLabel: "Xong",
