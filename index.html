@@ -980,9 +980,10 @@
   window.ollaTrack = function (evt) {
     try {
       const payload = JSON.stringify({ evt, src: SRC });
-      const blob = new Blob([payload], { type: "application/json" });
-      if (navigator.sendBeacon) navigator.sendBeacon(ENDPOINT, blob);
-      else fetch(ENDPOINT, { method: "POST", body: payload, headers: { "Content-Type": "application/json" }, keepalive: true }).catch(() => {});
+      // text/plain keeps the beacon CORS-safelisted, so no preflight is needed (a preflight would fail it)
+      const blob = new Blob([payload], { type: "text/plain;charset=UTF-8" });
+      if (navigator.sendBeacon && navigator.sendBeacon(ENDPOINT, blob)) return;
+      fetch(ENDPOINT, { method: "POST", body: payload, headers: { "Content-Type": "text/plain;charset=UTF-8" }, keepalive: true }).catch(() => {});
     } catch (_) {}
   };
   if (!sessionStorage.getItem("olla_view")) {
