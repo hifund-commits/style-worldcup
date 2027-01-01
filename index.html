@@ -971,6 +971,27 @@
   <div class="copy-box" id="copy-summary-box" hidden></div>
 </div>
 
+<!-- Olla Lab 0-cost metrics: Cloudflare Worker gopro-relay (/evt). No cookies, no IP/UA stored. ?utm_source=selftest -> test bucket -->
+<script>
+(() => {
+  const ENDPOINT = "https://gopro-relay.getmos.workers.dev/evt";
+  const raw = new URLSearchParams(location.search).get("utm_source") || "direct";
+  const SRC = /^[a-z0-9_-]{1,20}$/i.test(raw) ? raw.toLowerCase() : "direct";
+  window.ollaTrack = function (evt) {
+    try {
+      const payload = JSON.stringify({ evt, src: SRC });
+      const blob = new Blob([payload], { type: "application/json" });
+      if (navigator.sendBeacon) navigator.sendBeacon(ENDPOINT, blob);
+      else fetch(ENDPOINT, { method: "POST", body: payload, headers: { "Content-Type": "application/json" }, keepalive: true }).catch(() => {});
+    } catch (_) {}
+  };
+  if (!sessionStorage.getItem("olla_view")) {
+    sessionStorage.setItem("olla_view", "1");
+    window.ollaTrack("view");
+  }
+})();
+</script>
+
 <script>
 (() => {
   const ROSTER = [
@@ -1198,6 +1219,7 @@
   let startTime = 0;
   let tickId = null;
   let isTransitioning = false;
+  let trackStarted = false; // ollaTrack: one "start" per tournament play
   let transitionTimer = null;
 
   function stopTimer() {
@@ -1236,6 +1258,7 @@
       transitionTimer = null;
     }
     isTransitioning = false;
+    trackStarted = false;
     const order = drawBracket();
     phase = "r16";
     pairs = [];
@@ -1310,6 +1333,10 @@
 
   function handlePick(side) {
     if (phase === "done" || isTransitioning) return;
+    if (!trackStarted) {
+      trackStarted = true;
+      window.ollaTrack?.("start");
+    }
     isTransitioning = true;
     const ms = Math.max(100, Math.round(performance.now() - startTime));
     stopTimer();
@@ -1395,6 +1422,7 @@
   }
 
   function showChampion(winnerId) {
+    window.ollaTrack?.("complete");
     const t = ui();
     isTransitioning = false;
     const W = byId[winnerId];
@@ -1763,6 +1791,7 @@
   }
 
   function copySummary() {
+    window.ollaTrack?.("share");
     const text = buildSummaryText();
     if (copyBox) {
       copyBox.textContent = text;
