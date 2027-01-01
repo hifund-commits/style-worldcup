@@ -812,7 +812,7 @@
   <header>
     <h1 id="ui-title">Style World Cup (16)</h1>
     <p class="subtitle" id="ui-subtitle">Measure hesitation time for your instinctual taste · R16→QF→SF→Final + 1-page report!</p>
-    <p class="pool-note" id="pool-note">🎲 16 random of 24 cards</p>
+    <p class="pool-note" id="pool-note">🎲 16 random of 29 cards</p>
   </header>
 
   <nav class="tabs" id="tabs-nav" role="tablist" aria-label="Switch view">
@@ -940,7 +940,7 @@
     </div>
 
     <div class="card">
-      <h2 class="section-title" id="lbl-gallery-title">All 24 Illustrations</h2>
+      <h2 class="section-title" id="lbl-gallery-title">All 29 Illustrations</h2>
       <div class="gallery" id="gallery"></div>
     </div>
 
@@ -980,7 +980,12 @@
     { id: "21", name: "21", desc: "숏 테이퍼드 헤어 · 아이보리 터틀넥", img: "char-21.webp", traits: ["시크·지적", "캐주얼"] },
     { id: "22", name: "22", desc: "딸기금발 루즈 브레이드 · 슬레이트블루 캐시미어", img: "char-22.webp", traits: ["시크·지적", "클래식"] },
     { id: "23", name: "23", desc: "에어리 웨이브 숄더 헤어 · 코랄 코튼 블라우스", img: "char-23.webp", traits: ["밝은 에너지", "따뜻함"] },
-    { id: "24", name: "24", desc: "실버 스트릭 보브 · 차콜 블레이저 & 크림 스카프", img: "char-24.webp", traits: ["클래식", "시크·지적"] }
+    { id: "24", name: "24", desc: "실버 스트릭 보브 · 차콜 블레이저 & 크림 스카프", img: "char-24.webp", traits: ["클래식", "시크·지적"] },
+    { id: "25", name: "25", desc: "긴 다크 웨이브 · 블랙·오트밀 스트라이프 니트", img: "char-25.webp", traits: ["따뜻함", "캐주얼"] },
+    { id: "26", name: "26", desc: "블랙 터틀넥 · 골드 후프 이어링", img: "char-26.webp", traits: ["시크·지적", "클래식"] },
+    { id: "27", name: "27", desc: "금발 웨이브 · 라이트 데님 재킷", img: "char-27.webp", traits: ["밝은 에너지", "캐주얼"] },
+    { id: "28", name: "28", desc: "긴 흑발 시스루뱅 · 그레이 크루넥", img: "char-28.webp", traits: ["따뜻함", "시크·지적"] },
+    { id: "29", name: "29", desc: "머리 위 선글라스 · 초콜릿 리넨 재킷", img: "char-29.webp", traits: ["시크·지적", "캐주얼"] }
   ];
 
   const TRAIT_META = {
@@ -1197,8 +1202,8 @@
 
   const BRACKET_SIZE = 16;
 
-  // Fisher–Yates shuffle over a fresh copy of the whole 24-card pool, then draw the first 16.
-  // Every new tournament fields 16 distinct cards from the 24-card pool (no duplicates in one bracket).
+  // Fisher–Yates shuffle over a fresh copy of the whole 29-card pool, then draw the first 16.
+  // Every new tournament fields 16 distinct cards from the 29-card pool (no duplicates in one bracket).
   function drawBracket() {
     const pool = ROSTER.map((x) => x.id);
     for (let i = pool.length - 1; i > 0; i -= 1) {
@@ -1828,8 +1833,8 @@
       champEyebrow: "이번 월드컵 최종 우승", fast: "무의식 초고속 픽", slow: "가장 치열했던 대결",
       reportEyebrow: "한 장 취향 성향 리포트", saveReport: "리포트 저장", toStats: "랭킹 보기", restart: "새 대진 다시하기",
       resetAsk: "누적 기록 초기화", cancel: "취소", resetConfirm: "정말 초기화",
-      galleryTitle: "24장 일러스트 한눈에 보기",
-      poolNote: "🎲 24장 중 랜덤 16장",
+      galleryTitle: "29장 일러스트 한눈에 보기",
+      poolNote: "🎲 29장 중 랜덤 16장",
       rankTitle: "누적 승수 · 우승 랭킹", chatLink: "결과를 채팅으로 보내기",
       r16: "16강", r8: "8강", r4: "4강", final: "결승",
       stageFmt: "{r} · {i} / {n} 경기", stageFinal: "결승전", championStage: "우승 결정!", doneLabel: "완료",
@@ -1862,7 +1867,10 @@
         "09": "숄더 레이어드 · 네이비 스트라이프 니트", "10": "브라운 컬 반묶음 · 옐로 플라워 원피스", "11": "로즈핑크 옴브레 · 카멜 오픈 가디건", "12": "단정한 생머리 · 투명 테 안경",
         "13": "핑크 실크 히잡 · 자수 블라우스", "14": "내추럴 컬 · 데님 재킷", "15": "브레이드 업두 · 카멜 트렌치", "16": "골든 블론드 · 올리브 니트",
         "17": "레이어드 울프컷 · 머스터드 니트 조끼", "18": "재스민 로우 브레이드 · 테라코타 튜닉", "19": "풍성한 다크 컬 · 세이지 랩 블라우스", "20": "라벤더 시폰 히잡 · 크림 울 코트",
-        "21": "숏 테이퍼드 헤어 · 아이보리 터틀넥", "22": "딸기금발 루즈 브레이드 · 슬레이트블루 캐시미어", "23": "에어리 웨이브 숄더 헤어 · 코랄 코튼 블라우스", "24": "실버 스트릭 보브 · 차콜 블레이저 & 크림 스카프"
+        "21": "숏 테이퍼드 헤어 · 아이보리 터틀넥", "22": "딸기금발 루즈 브레이드 · 슬레이트블루 캐시미어", "23": "에어리 웨이브 숄더 헤어 · 코랄 코튼 블라우스", "24": "실버 스트릭 보브 · 차콜 블레이저 & 크림 스카프",
+        "25": "긴 다크 웨이브 · 블랙·오트밀 스트라이프 니트", "26": "블랙 터틀넥 · 골드 후프 이어링",
+        "27": "금발 웨이브 · 라이트 데님 재킷", "28": "긴 흑발 시스루뱅 · 그레이 크루넥",
+        "29": "머리 위 선글라스 · 초콜릿 리넨 재킷"
       }
     },
     en: {
@@ -1876,8 +1884,8 @@
       champEyebrow: "Tournament Champion", fast: "Fastest Instinct Pick", slow: "Closest Matchup",
       reportEyebrow: "1-Page Taste Report", saveReport: "Save Report", toStats: "View Rankings", restart: "Play Again",
       resetAsk: "Reset Records", cancel: "Cancel", resetConfirm: "Confirm Reset",
-      galleryTitle: "All 24 Illustrations",
-      poolNote: "🎲 16 random of 24 cards",
+      galleryTitle: "All 29 Illustrations",
+      poolNote: "🎲 16 random of 29 cards",
       rankTitle: "Win Totals · Champion Ranking", chatLink: "Send Results to Chat",
       r16: "Round of 16", r8: "Quarterfinal", r4: "Semifinal", final: "Final",
       stageFmt: "{r} · Match {i} / {n}", stageFinal: "Final", championStage: "Champion Decided!", doneLabel: "Done",
@@ -1923,7 +1931,10 @@
         "09": "Shoulder layers · Navy striped knit", "10": "Brown curl half-up · Yellow floral dress", "11": "Rose-pink ombré · Camel open cardigan", "12": "Neat straight hair · Clear-frame glasses",
         "13": "Pink silk hijab · Embroidered blouse", "14": "Natural curls · Denim jacket", "15": "Braid updo · Camel trench coat", "16": "Golden blonde · Olive knit",
         "17": "Layered wolf cut · Mustard knit vest", "18": "Jasmine low braid · Terracotta tunic", "19": "Voluminous dark curls · Sage wrap blouse", "20": "Lavender chiffon hijab · Cream wool coat",
-        "21": "Short tapered natural hair · Ivory turtleneck", "22": "Strawberry-blonde loose braid · Slate-blue cashmere", "23": "Airy wavy shoulder hair · Coral cotton blouse", "24": "Silver-streaked bob · Charcoal blazer & cream scarf"
+        "21": "Short tapered natural hair · Ivory turtleneck", "22": "Strawberry-blonde loose braid · Slate-blue cashmere", "23": "Airy wavy shoulder hair · Coral cotton blouse", "24": "Silver-streaked bob · Charcoal blazer & cream scarf",
+        "25": "Long dark waves · Black & oatmeal striped knit", "26": "Black turtleneck · Gold hoop earrings",
+        "27": "Blonde waves · Light denim jacket", "28": "Long black hair with sheer bangs · Gray crewneck",
+        "29": "Sunglasses on head · Chocolate linen jacket"
       }
     },
     es: {
@@ -1937,8 +1948,8 @@
       champEyebrow: "Campeona del Torneo", fast: "Elección Instintiva", slow: "Duelo Más Reñido",
       reportEyebrow: "Informe de Gusto", saveReport: "Guardar", toStats: "Ver Ranking", restart: "Jugar de Nuevo",
       resetAsk: "Reiniciar Registros", cancel: "Cancelar", resetConfirm: "Confirmar",
-      galleryTitle: "Las 24 Ilustraciones",
-      poolNote: "🎲 16 al azar de 24 cartas",
+      galleryTitle: "Las 29 Ilustraciones",
+      poolNote: "🎲 16 al azar de 29 cartas",
       rankTitle: "Victorias acumuladas · Ranking de campeonas", chatLink: "Enviar al Chat",
       r16: "Octavos", r8: "Cuartos", r4: "Semifinal", final: "Final",
       stageFmt: "{r} · {i} / {n}", stageFinal: "Final", championStage: "¡Campeona decidida!", doneLabel: "Listo",
@@ -1984,7 +1995,10 @@
         "09": "Capas al hombro · Punto a rayas azul marino", "10": "Rizos castaños medio recogidos · Vestido amarillo de flores", "11": "Ombré rosa · Cárdigan abierto camel", "12": "Pelo liso pulcro · Gafas transparentes",
         "13": "Hiyab de seda rosa · Blusa bordada", "14": "Rizos naturales · Chaqueta de mezclilla", "15": "Recogido de trenzas · Gabardina camel", "16": "Rubia dorada · Punto oliva",
         "17": "Corte wolf en capas · Chaleco de punto mostaza", "18": "Trenza baja con jazmín · Túnica terracota", "19": "Rizos oscuros voluminosos · Blusa cruzada salvia", "20": "Hiyab de gasa lavanda · Abrigo de lana crema",
-        "21": "Cabello natural corto y degradado · Cuello alto marfil", "22": "Trenza suelta rubio fresa · Cachemira azul pizarra", "23": "Ondas ligeras a los hombros · Blusa de algodón coral", "24": "Bob con canas plateadas · Blazer carbón y pañuelo crema"
+        "21": "Cabello natural corto y degradado · Cuello alto marfil", "22": "Trenza suelta rubio fresa · Cachemira azul pizarra", "23": "Ondas ligeras a los hombros · Blusa de algodón coral", "24": "Bob con canas plateadas · Blazer carbón y pañuelo crema",
+        "25": "Ondas oscuras largas · Punto a rayas negro y avena", "26": "Cuello alto negro · Aretes de aro dorados",
+        "27": "Ondas rubias · Chaqueta de mezclilla clara", "28": "Melena negra larga con flequillo transparente · Cuello redondo gris",
+        "29": "Gafas de sol en la cabeza · Chaqueta de lino chocolate"
       }
     },
     zh: {
@@ -1998,8 +2012,8 @@
       champEyebrow: "本届最终冠军", fast: "最速直觉选择", slow: "最纠结对决",
       reportEyebrow: "一页审美倾向报告", saveReport: "保存报告", toStats: "查看排名", restart: "再来一局",
       resetAsk: "重置累计记录", cancel: "取消", resetConfirm: "确认重置",
-      galleryTitle: "24张插画一览",
-      poolNote: "🎲 24张中随机16张",
+      galleryTitle: "29张插画一览",
+      poolNote: "🎲 29张中随机16张",
       rankTitle: "累计胜场 · 冠军排名", chatLink: "发送结果到聊天",
       r16: "16强", r8: "8强", r4: "4强", final: "决赛",
       stageFmt: "{r} · {i} / {n} 场", stageFinal: "决赛", championStage: "冠军诞生！", doneLabel: "完成",
@@ -2045,7 +2059,10 @@
         "09": "肩部层次 · 藏青条纹针织衫", "10": "棕色卷发半扎 · 黄色碎花连衣裙", "11": "玫瑰粉渐变 · 驼色开襟开衫", "12": "整齐直发 · 透明框眼镜",
         "13": "粉色真丝头巾 · 刺绣衬衫", "14": "自然卷发 · 牛仔外套", "15": "编发盘发 · 驼色风衣", "16": "金色长发 · 橄榄绿针织衫",
         "17": "层次感狼尾短发 · 芥末黄针织马甲", "18": "茉莉低发辫 · 陶土色长衫", "19": "蓬松深色卷发 · 鼠尾草绿裹身衬衫", "20": "薰衣草雪纺头巾 · 奶油色羊毛大衣",
-        "21": "利落渐变短发 · 象牙白高领衫", "22": "草莓金松散麻花辫 · 石板蓝羊绒衫", "23": "轻盈波浪齐肩发 · 珊瑚色棉质衬衫", "24": "银丝波波头 · 炭灰西装与奶油色丝巾"
+        "21": "利落渐变短发 · 象牙白高领衫", "22": "草莓金松散麻花辫 · 石板蓝羊绒衫", "23": "轻盈波浪齐肩发 · 珊瑚色棉质衬衫", "24": "银丝波波头 · 炭灰西装与奶油色丝巾",
+        "25": "深色长卷发 · 黑与燕麦色斜条纹针织衫", "26": "黑色高领衫 · 金色圈形耳环",
+        "27": "金色卷发 · 浅色牛仔夹克", "28": "黑色长直发空气刘海 · 灰色圆领卫衣",
+        "29": "头顶墨镜 · 巧克力色亚麻西装"
       }
     },
     ja: {
@@ -2059,8 +2076,8 @@
       champEyebrow: "今回の優勝", fast: "最速の直感ピック", slow: "一番迷った対決",
       reportEyebrow: "1枚テイストレポート", saveReport: "レポート保存", toStats: "ランキングを見る", restart: "もう一度遊ぶ",
       resetAsk: "記録をリセット", cancel: "キャンセル", resetConfirm: "リセット確定",
-      galleryTitle: "24枚イラスト一覧",
-      poolNote: "🎲 24枚からランダム16枚",
+      galleryTitle: "29枚イラスト一覧",
+      poolNote: "🎲 29枚からランダム16枚",
       rankTitle: "累計勝利数・優勝ランキング", chatLink: "結果をチャットに送る",
       r16: "16強", r8: "8強", r4: "4強", final: "決勝",
       stageFmt: "{r} · {i} / {n} 試合", stageFinal: "決勝戦", championStage: "優勝決定！", doneLabel: "完了",
@@ -2106,7 +2123,10 @@
         "09": "ショルダーレイヤード · ネイビーのボーダーニット", "10": "ブラウンのカールをハーフアップ · イエローの花柄ワンピース", "11": "ローズピンクのオンブレ · キャメルのオープンカーディガン", "12": "きれいなストレート · クリアな眼鏡",
         "13": "ピンクのシルクヒジャブ · 刺しゅうブラウス", "14": "ナチュラルカール · デニムジャケット", "15": "ブレイドアップ · キャメルのトレンチコート", "16": "ゴールデンブロンド · オリーブのニット",
         "17": "レイヤーウルフカット · マスタードのニットベスト", "18": "ジャスミンのローブレイド · テラコッタのチュニック", "19": "ボリュームのあるダークカール · セージのラップブラウス", "20": "ラベンダーのシフォンヒジャブ · クリームのウールコート",
-        "21": "ショートテーパードのナチュラルヘア · アイボリーのタートルネック", "22": "ストロベリーブロンドのルーズブレイド · スレートブルーのカシミヤ", "23": "肩ラインのエアリーウェーブ · コーラルのコットンブラウス", "24": "シルバーストリークのボブ · チャコールのブレザー＆クリームのスカーフ"
+        "21": "ショートテーパードのナチュラルヘア · アイボリーのタートルネック", "22": "ストロベリーブロンドのルーズブレイド · スレートブルーのカシミヤ", "23": "肩ラインのエアリーウェーブ · コーラルのコットンブラウス", "24": "シルバーストリークのボブ · チャコールのブレザー＆クリームのスカーフ",
+        "25": "ダークなロングウェーブ · ブラック×オートミールのボーダーニット", "26": "ブラックタートルネック · ゴールドのフープピアス",
+        "27": "ブロンドウェーブ · ライトデニムジャケット", "28": "黒ロングのシースルーバング · グレーのクルーネック",
+        "29": "頭上のサングラス · チョコレートのリネンジャケット"
       }
     },
     ar: {
@@ -2120,8 +2140,8 @@
       champEyebrow: "بطلة الجولة", fast: "أسرع اختيار عفوي", slow: "أصعب مواجهة",
       reportEyebrow: "تقرير الذوق في صفحة", saveReport: "حفظ التقرير", toStats: "عرض الترتيب", restart: "إعادة اللعب",
       resetAsk: "مسح السجلات", cancel: "إلغاء", resetConfirm: "تأكيد المسح",
-      galleryTitle: "عرض الـ24 رسمة",
-      poolNote: "🎲 16 عشوائية من 24",
+      galleryTitle: "عرض الـ29 رسمة",
+      poolNote: "🎲 16 عشوائية من 29",
       rankTitle: "إجمالي الانتصارات · ترتيب البطلات", chatLink: "إرسال النتيجة للدردشة",
       r16: "دور الـ16", r8: "ربع النهائي", r4: "نصف النهائي", final: "النهائي",
       stageFmt: "{r} · {i} / {n}", stageFinal: "النهائي", championStage: "تم تحديد البطلة!", doneLabel: "انتهى",
@@ -2167,7 +2187,10 @@
         "09": "طبقات كتف · كنزة مخططة كحلي", "10": "تجعيدات بنية نصف مرفوعة · فستان أصفر مزهر", "11": "أومبري وردي · كارديغان مفتوح كاميل", "12": "شعر مستقيم مرتب · نظارة شفافة",
         "13": "حجاب حرير وردي · بلوزة مطرزة", "14": "تجعيدات طبيعية · سترة جينز", "15": "تسريحة ضفائر · معطف ترنش كاميل", "16": "شقراء ذهبية · كنزة زيتونية",
         "17": "قصة وولف متدرجة · صدرية تريكو خردلية", "18": "ضفيرة منخفضة بالياسمين · تونيك طيني", "19": "تجعيدات داكنة كثيفة · بلوزة ملفوفة بلون المريمية", "20": "حجاب شيفون لافندر · معطف صوف كريمي",
-        "21": "شعر طبيعي قصير متدرج · كنزة بياقة عالية عاجية", "22": "ضفيرة مرتخية بلون أشقر فراولي · كشمير أزرق حجري", "23": "شعر مموج خفيف بطول الكتف · بلوزة قطنية مرجانية", "24": "بوب بخصلات فضية · بليزر فحمي ووشاح كريمي"
+        "21": "شعر طبيعي قصير متدرج · كنزة بياقة عالية عاجية", "22": "ضفيرة مرتخية بلون أشقر فراولي · كشمير أزرق حجري", "23": "شعر مموج خفيف بطول الكتف · بلوزة قطنية مرجانية", "24": "بوب بخصلات فضية · بليزر فحمي ووشاح كريمي",
+        "25": "تموجات داكنة طويلة · كنزة مخططة بالأسود والشوفان", "26": "ياقة عالية سوداء · أقراط حلقية ذهبية",
+        "27": "تموجات شقراء · جاكيت جينز فاتح", "28": "شعر أسود طويل بغرة شفافة · كنزة برقبة دائرية رمادية",
+        "29": "نظارة شمسية على الرأس · سترة كتان بلون الشوكولاتة"
       }
     },
     fr: {
@@ -2181,8 +2204,8 @@
       champEyebrow: "Grande Gagnante", fast: "Choix Instinctif", slow: "Duel le Plus Serré",
       reportEyebrow: "Rapport de Goût", saveReport: "Enregistrer", toStats: "Classement", restart: "Rejouer",
       resetAsk: "Réinitialiser", cancel: "Annuler", resetConfirm: "Confirmer",
-      galleryTitle: "Les 24 Illustrations",
-      poolNote: "🎲 16 au hasard sur 24",
+      galleryTitle: "Les 29 Illustrations",
+      poolNote: "🎲 16 au hasard sur 29",
       rankTitle: "Victoires cumulées · Classement des championnes", chatLink: "Envoyer au Chat",
       r16: "Huitièmes", r8: "Quarts", r4: "Demi-finale", final: "Finale",
       stageFmt: "{r} · {i} / {n}", stageFinal: "Finale", championStage: "Grande gagnante !", doneLabel: "Terminé",
@@ -2228,7 +2251,10 @@
         "09": "Superpositions aux épaules · Maille rayée marine", "10": "Boucles brunes mi-attachées · Robe jaune fleurie", "11": "Ombré rose · Gilet ouvert camel", "12": "Cheveux lisses bien coiffés · Lunettes transparentes",
         "13": "Hijab en soie rose · Blouse brodée", "14": "Boucles naturelles · Veste en jean", "15": "Chignon tressé · Trench-coat camel", "16": "Blonde dorée · Maille olive",
         "17": "Wolf cut dégradé · Gilet en maille moutarde", "18": "Tresse basse au jasmin · Tunique terracotta", "19": "Boucles foncées volumineuses · Blouse cache-cœur sauge", "20": "Hijab en mousseline lavande · Manteau en laine crème",
-        "21": "Cheveux naturels courts et dégradés · Col roulé ivoire", "22": "Tresse lâche blond fraise · Cachemire bleu ardoise", "23": "Ondulations aériennes aux épaules · Blouse en coton corail", "24": "Carré aux mèches argentées · Blazer anthracite et foulard crème"
+        "21": "Cheveux naturels courts et dégradés · Col roulé ivoire", "22": "Tresse lâche blond fraise · Cachemire bleu ardoise", "23": "Ondulations aériennes aux épaules · Blouse en coton corail", "24": "Carré aux mèches argentées · Blazer anthracite et foulard crème",
+        "25": "Longues ondulations brunes · Pull rayé noir et avoine", "26": "Col roulé noir · Créoles dorées",
+        "27": "Ondulations blondes · Veste en jean clair", "28": "Longs cheveux noirs à frange invisible · Col rond gris",
+        "29": "Lunettes de soleil sur la tête · Veste en lin chocolat"
       }
     },
     pt: {
@@ -2242,8 +2268,8 @@
       champEyebrow: "Campeã do Torneio", fast: "Escolha Instintiva", slow: "Duelo Mais Acirrado",
       reportEyebrow: "Relatório de Estilo", saveReport: "Salvar", toStats: "Ver Ranking", restart: "Jogar Novamente",
       resetAsk: "Limpar Registros", cancel: "Cancelar", resetConfirm: "Confirmar",
-      galleryTitle: "Todas as 24 Ilustrações",
-      poolNote: "🎲 16 aleatórias de 24",
+      galleryTitle: "Todas as 29 Ilustrações",
+      poolNote: "🎲 16 aleatórias de 29",
       rankTitle: "Vitórias acumuladas · Ranking de campeãs", chatLink: "Enviar ao Chat",
       r16: "Oitavas", r8: "Quartas", r4: "Semifinal", final: "Final",
       stageFmt: "{r} · {i} / {n}", stageFinal: "Final", championStage: "Campeã definida!", doneLabel: "Concluído",
@@ -2289,7 +2315,10 @@
         "09": "Camadas no ombro · Tricô listrado azul-marinho", "10": "Cachos castanhos meio presos · Vestido amarelo floral", "11": "Ombré rosa · Cardigã aberto camel", "12": "Cabelo liso caprichado · Óculos transparentes",
         "13": "Hijab de seda rosa · Blusa bordada", "14": "Cachos naturais · Jaqueta jeans", "15": "Penteado de tranças · Sobretudo trench camel", "16": "Loira dourada · Tricô oliva",
         "17": "Corte wolf em camadas · Colete de tricô mostarda", "18": "Trança baixa com jasmim · Túnica terracota", "19": "Cachos escuros volumosos · Blusa transpassada sálvia", "20": "Hijab de chiffon lavanda · Casaco de lã creme",
-        "21": "Cabelo natural curto em degradê · Gola alta marfim", "22": "Trança solta loiro morango · Caxemira azul-ardósia", "23": "Ondas leves na altura dos ombros · Blusa de algodão coral", "24": "Bob com mechas prateadas · Blazer chumbo e lenço creme"
+        "21": "Cabelo natural curto em degradê · Gola alta marfim", "22": "Trança solta loiro morango · Caxemira azul-ardósia", "23": "Ondas leves na altura dos ombros · Blusa de algodão coral", "24": "Bob com mechas prateadas · Blazer chumbo e lenço creme",
+        "25": "Ondas escuras longas · Tricô listrado preto e aveia", "26": "Gola alta preta · Brincos de argola dourados",
+        "27": "Ondas loiras · Jaqueta jeans clara", "28": "Cabelo preto longo com franja transparente · Gola redonda cinza",
+        "29": "Óculos de sol na cabeça · Blazer de linho chocolate"
       }
     },
     vi: {
@@ -2303,8 +2332,8 @@
       champEyebrow: "Quán quân", fast: "Chọn nhanh nhất", slow: "Cặp đấu khó nhất",
       reportEyebrow: "Báo cáo gu thẩm mỹ", saveReport: "Lưu báo cáo", toStats: "Xem xếp hạng", restart: "Chơi lại",
       resetAsk: "Đặt lại dữ liệu", cancel: "Hủy", resetConfirm: "Xác nhận",
-      galleryTitle: "Xem cả 24 minh họa",
-      poolNote: "🎲 16 ngẫu nhiên trong 24",
+      galleryTitle: "Xem cả 29 minh họa",
+      poolNote: "🎲 16 ngẫu nhiên trong 29",
       rankTitle: "Tổng số trận thắng · Bảng xếp hạng quán quân", chatLink: "Gửi kết quả về chat",
       r16: "Vòng 16", r8: "Tứ kết", r4: "Bán kết", final: "Chung kết",
       stageFmt: "{r} · Trận {i} / {n}", stageFinal: "Chung kết", championStage: "Đã tìm ra quán quân!", doneLabel: "Xong",
@@ -2350,7 +2379,10 @@
         "09": "Tóc tỉa lớp ngang vai · Áo len sọc xanh navy", "10": "Tóc xoăn nâu buộc nửa · Váy hoa vàng", "11": "Nhuộm ombre hồng · Áo cardigan camel dáng mở", "12": "Tóc thẳng gọn gàng · Kính gọng trong suốt",
         "13": "Khăn hijab lụa hồng · Áo sơ mi thêu", "14": "Tóc xoăn tự nhiên · Áo khoác denim", "15": "Tóc tết búi cao · Áo măng tô trench màu camel", "16": "Tóc vàng óng · Áo len màu ô liu",
         "17": "Tóc wolf cut tỉa lớp · Áo gilet len màu vàng mù tạt", "18": "Tóc tết thấp cài hoa nhài · Áo tunic màu đất nung", "19": "Tóc xoăn sẫm bồng bềnh · Áo blouse quấn màu xanh xô thơm", "20": "Khăn hijab voan oải hương · Áo khoác len màu kem",
-        "21": "Tóc tự nhiên cắt ngắn gọn · Áo cổ lọ màu ngà", "22": "Tóc tết lỏng màu vàng dâu · Áo cashmere xanh đá phiến", "23": "Tóc xoăn nhẹ ngang vai · Áo sơ mi cotton màu san hô", "24": "Tóc bob điểm bạc · Blazer than chì và khăn kem"
+        "21": "Tóc tự nhiên cắt ngắn gọn · Áo cổ lọ màu ngà", "22": "Tóc tết lỏng màu vàng dâu · Áo cashmere xanh đá phiến", "23": "Tóc xoăn nhẹ ngang vai · Áo sơ mi cotton màu san hô", "24": "Tóc bob điểm bạc · Blazer than chì và khăn kem",
+        "25": "Tóc dài gợn sóng sẫm · Áo len sọc đen và màu yến mạch", "26": "Áo cổ lọ đen · Khuyên tai vòng vàng",
+        "27": "Tóc vàng gợn sóng · Áo khoác denim nhạt", "28": "Tóc đen dài mái thưa · Áo thun cổ tròn xám",
+        "29": "Kính râm trên đầu · Áo khoác linen màu sô-cô-la"
       }
     }
   };

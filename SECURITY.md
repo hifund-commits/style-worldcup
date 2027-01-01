@@ -1,7 +1,7 @@
 # Security Policy
 
 Style World Cup (16) is a single-file, client-side tournament app: one `index.html`
-(plus 24 static WebP portraits) runs entirely in your browser. There is **no backend, no
+(plus 29 static WebP portraits) runs entirely in your browser. There is **no backend, no
 account, no server-side storage and no analytics**. The page keeps only small settings and
 score counters (gender/age filter, language, win counts) in your own browser's
 `localStorage` / `sessionStorage` under the `swcpub_` key prefix, and sends nothing over the
@@ -60,7 +60,7 @@ What to expect:
 - Data stored locally by the browser's own `localStorage` / `sessionStorage` under the
   `swcpub_` prefix — it never leaves the device;
 - your own browser extensions or modified copies of the page;
-- the fictional character portraits themselves — all 24 are 100% original AI-generated
+- the fictional character portraits themselves — all 29 are 100% original AI-generated
   fictional illustrations, not photographs of real people. Any resemblance to a real person
   is coincidental;
 - social engineering or physical access to a device.

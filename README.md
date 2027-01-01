@@ -4,14 +4,14 @@
 
 **Live demo:** <https://hifund-commits.github.io/style-worldcup/>
 
-An interactive, 9-language A/B taste & style tournament. Twenty-four **100% original
-AI-generated watercolor characters** make up the pool; every game draws **16 distinct cards
+An interactive, 9-language A/B taste & style tournament. Twenty-nine **100% original
+AI-generated characters** (watercolor 01–24, oil painting 25–29) make up the pool; every game draws **16 distinct cards
 at random (Fisher–Yates shuffle)** and they face off in a 16 → 8 → 4 → final bracket, and
 you pick your favorite in each pair. A one-page taste report and a champion ranking are
 yours at the end. **Zero backend, MIT licensed.**
 
-Preview: 24 fictional characters, 3:4 watercolor portraits, soft cream→blush gradient
-backgrounds. Each tournament fields a random 16 of the 24-card pool — no duplicates in one
+Preview: 29 fictional characters, 3:4 portraits — soft watercolor ones 01–24, impasto oil
+paintings 25–29. Each tournament fields a random 16 of the 29-card pool — no duplicates in one
 bracket.
 
 ## Languages
@@ -24,12 +24,12 @@ automatically.
 ## Features
 
 - Filters: gender, same-gender preference, age group
-- **24-card pool → random 16-card draw (Fisher–Yates) every game** → 16 → 8 → 4 → final bracket tournament
+- **29-card pool → random 16-card draw (Fisher–Yates) every game** → 16 → 8 → 4 → final bracket tournament
 - Reaction-time timer (seconds) — fast "unconscious" picks and the closest-match insight
-- Win counters, champion ranking per filter, and a 24-character gallery
+- Win counters, champion ranking per filter, and a 29-character gallery
 - One-page taste report, saved as a PNG image
 - One-tap 9-language switch (Arabic RTL automatic)
-- Single self-contained `index.html` + 24 static WebP portraits — no build step, no dependencies
+- Single self-contained `index.html` + 29 static WebP portraits — no build step, no dependencies
 
 ## Privacy
 
@@ -69,14 +69,20 @@ automatically.
 | 22 | `char-22.webp` | Strawberry-blonde loose braid · slate-blue cashmere | Chic·Intellectual · Classic |
 | 23 | `char-23.webp` | Airy wavy shoulder hair · coral cotton blouse | Bright energy · Warm |
 | 24 | `char-24.webp` | Silver-streaked bob · charcoal blazer & cream scarf | Classic · Chic·Intellectual |
+| 25 | `char-25.webp` | Long dark waves · black & oatmeal striped knit | Warm · Casual |
+| 26 | `char-26.webp` | Black turtleneck · gold hoop earrings | Chic·Intellectual · Classic |
+| 27 | `char-27.webp` | Blonde waves · light denim jacket | Bright energy · Casual |
+| 28 | `char-28.webp` | Long black hair, sheer bangs · gray crewneck | Warm · Chic·Intellectual |
+| 29 | `char-29.webp` | Sunglasses on head · chocolate linen jacket | Chic·Intellectual · Casual |
 
 All portraits: 864×1152 (3:4), no text, no logos, no watermarks (WebP, quality 92).
+01–24 are soft watercolor illustrations; 25–29 are impasto oil paintings added on 2027-01-01.
 
 ## How the draw works
 
-Every new tournament shuffles a copy of the full 24-card pool with Fisher–Yates and takes
+Every new tournament shuffles a copy of the full 29-card pool with Fisher–Yates and takes
 the first 16, so each game fields a different, duplicate-free 16-card bracket. "Play Again"
-draws a fresh bracket. Pool hint and gallery labels ("24 cards · random 16") are localized in
+draws a fresh bracket. Pool hint and gallery labels ("29 cards · random 16") are localized in
 all 9 languages.
 
 ## Files
@@ -84,7 +90,7 @@ all 9 languages.
 | File | Description |
 |---|---|
 | `index.html` | The whole app — 9 languages, single file, no dependencies |
-| `char-01.webp` ~ `char-24.webp` | 24 fictional character portraits (864×1152, WebP) |
+| `char-01.webp` ~ `char-29.webp` | 29 fictional character portraits (864×1152, WebP) |
 | `SECURITY.md` | Security policy (zero backend, client-side storage only) |
 | `LICENSE` | MIT |
 
@@ -122,16 +128,16 @@ Bugs, feature requests, removal requests and any other questions are welcome any
 
 ## 한국어 요약
 
-24명의 **100% 창작 AI 가상 캐릭터**(수채화풍, 실존 인물 사진 없음)로 즐기는 9개 언어 지원
-16강 스타일 월드컵입니다. 매 게임 24장 풀에서 **Fisher–Yates 셔플로 16장을 무작위 추첨**해
+29명의 **100% 창작 AI 가상 캐릭터**(수채화 01~24 + 유채화 25~29, 실존 인물 사진 없음)로 즐기는 9개 언어 지원
+16강 스타일 월드컵입니다. 매 게임 29장 풀에서 **Fisher–Yates 셔플로 16장을 무작위 추첨**해
 서로 다른 16명이 16강→8강→4강→결승을 치릅니다(한 대진 안 중복 없음). 서버·백엔드가 없고,
 어떤 추적·분석 도구도 쓰지 않으며, 기록은 브라우저의 `localStorage` / `sessionStorage`
 (`swcpub_` 접두사)에만 저장됩니다.
 
 - 라이브: <https://hifund-commits.github.io/style-worldcup/>
 - 언어: KO · EN · ES · ZH · JA · AR(RTL) · FR · PT · VI
-- 기능: 성별·연령·동성 선호 필터, 24장 풀에서 무작위 16장 추첨, 16강→8강→4강→결승 무작위 대진,
-  반응 속도 타이머, 누적 승수·우승 랭킹, 24장 갤러리, 한 장 취향 리포트(PNG 저장)
+- 기능: 성별·연령·동성 선호 필터, 29장 풀에서 무작위 16장 추첨, 16강→8강→4강→결승 무작위 대진,
+  반응 속도 타이머, 누적 승수·우승 랭킹, 29장 갤러리, 한 장 취향 리포트(PNG 저장)
 - 이미지: 모두 텍스트 프롬프트만으로 새로 생성한 가상 캐릭터 초상화(864×1152, WebP), 실존 인물·기존
   사진·로그·워터마크 없음
 - 라이선스: MIT
